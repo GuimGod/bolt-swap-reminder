@@ -164,12 +164,12 @@ public class BoltCalcTest
 	@Test
 	public void boltsInTheQuiverAreShotOnlyWhenTheSlotHoldsNone()
 	{
-		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Rada's blessing 4", "Ruby dragon bolts (e)"));
-		assertTrue(BoltSwapReminderPlugin.shotFromQuiver(null, "Ruby bolts (e)"));
-		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Dragon arrow", "Diamond bolts (e)"));
-		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Diamond dragon bolts (e)", "Ruby dragon bolts (e)"));
-		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Rada's blessing 4", "Dragon arrow"));
-		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Ruby bolts (e)", null));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Armadyl crossbow", "Rada's blessing 4", "Ruby dragon bolts (e)"));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Armadyl crossbow", null, "Ruby bolts (e)"));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Armadyl crossbow", "Dragon arrow", "Diamond bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Armadyl crossbow", "Diamond dragon bolts (e)", "Ruby dragon bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Armadyl crossbow", "Rada's blessing 4", "Dragon arrow"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Armadyl crossbow", "Ruby bolts (e)", null));
 	}
 
 	@Test

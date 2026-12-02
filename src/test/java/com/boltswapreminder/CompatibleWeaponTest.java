@@ -54,6 +54,39 @@ public class CompatibleWeaponTest
 	}
 
 	@Test
+	public void boltsOnThatTheCrossbowCannotFireCountAsNone()
+	{
+		// Rune crossbow with Ruby dragon bolts (e) in the slot: the game fires none of them, so the diamonds carried
+		// are the ones to put on, and the diamonds in Dizana's quiver are the ones shot
+		assertEquals(0, BoltSwapReminderPlugin.toPutOn("Rune crossbow", "Ruby dragon bolts (e)", null,
+			new String[]{"Diamond bolts (e)"}));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Rune crossbow", "Ruby dragon bolts (e)", "Diamond bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Ruby dragon bolts (e)", "Diamond bolts (e)"));
+		// bone bolts or dragon bolts on a Rune crossbow: the rubies carried are the ones to put on
+		assertEquals(1, BoltSwapReminderPlugin.toPutOn("Rune crossbow", "Bone bolts", null, new String[]{"Shark", "Ruby bolts (e)"}));
+		assertEquals(1, BoltSwapReminderPlugin.toPutOn("Rune crossbow", "Dragon bolts", null, new String[]{"Shark", "Ruby bolts (e)"}));
+		// ascension bolts on a Zaryte crossbow with nothing in the quiver: the rubies carried are the ones to put on
+		assertEquals(0, BoltSwapReminderPlugin.toPutOn("Zaryte crossbow", "Diamond ascension bolts (e)", null,
+			new String[]{"Ruby dragon bolts (e)"}));
+		// a quiver with bolts the crossbow fires is bolts on
+		assertEquals(-1, BoltSwapReminderPlugin.toPutOn("Rune crossbow", "Ruby dragon bolts (e)", "Diamond bolts (e)",
+			new String[]{"Ruby bolts (e)"}));
+	}
+
+	@Test
+	public void theTiersOfTheTrickierBoltNames()
+	{
+		assertEquals(BoltSwapReminderPlugin.DRAGON, BoltSwapReminderPlugin.boltTier("Onyx dragon bolts (e)"));
+		assertEquals(BoltSwapReminderPlugin.DRAGON, BoltSwapReminderPlugin.boltTier("Dragonstone dragon bolts (e)"));
+		assertEquals(BoltSwapReminderPlugin.RUNITE, BoltSwapReminderPlugin.boltTier("Onyx bolts (e)"));
+		assertEquals(BoltSwapReminderPlugin.RUNITE, BoltSwapReminderPlugin.boltTier("Dragonstone bolts (e)"));
+		assertEquals(BoltSwapReminderPlugin.RUNITE, BoltSwapReminderPlugin.boltTier("Runite bolts(p++)"));
+		assertEquals(BoltSwapReminderPlugin.ADAMANT, BoltSwapReminderPlugin.boltTier("Barbed bolts"));
+		assertEquals(BoltSwapReminderPlugin.ADAMANT, BoltSwapReminderPlugin.boltTier("Diamond bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.isBolts("Mith grapple"));
+	}
+
+	@Test
 	public void boltsTheCrossbowCannotFireAreNeverPointedAt()
 	{
 		// ruby and diamond bolts (e) are adamant bolts; their dragon versions need a dragon crossbow or better (OSRS Wiki)

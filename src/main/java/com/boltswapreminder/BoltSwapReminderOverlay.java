@@ -74,10 +74,11 @@ class BoltSwapReminderOverlay extends Overlay
 		int w = PAD + iconW + (iconW > 0 ? PAD : 0) + fm.stringWidth(text) + PAD;
 		// green once the other bolts are the better ones; red while they are still worse and the difference is only shown for information
 		Color colour = reminder.better ? BETTER : NOT_YET;
-		graphics.setColor(flashNow(reminder, config.flash(), client.getGameCycle()) ? config.flashColour()
-			: reminder.better ? BETTER_BACK : BACK);
+		boolean flashing = flashNow(reminder, config.flash(), client.getGameCycle());
+		graphics.setColor(flashing ? config.flashColour() : reminder.better ? BETTER_BACK : BACK);
 		graphics.fillRect(0, 0, w, h);
-		graphics.setColor(colour);
+		// while flashing the border turns white: the default flash colour is close to the green border
+		graphics.setColor(flashing ? Color.WHITE : colour);
 		graphics.drawRect(0, 0, w - 1, h - 1);
 		int x = PAD;
 		if (icon != null)

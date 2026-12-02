@@ -277,10 +277,11 @@ public class BoltSwapReminderPlugin extends Plugin
 		}
 		int quiverId = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT) > 0
 			? client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO) : -1;
-		boolean fromQuiver = shotFromQuiver(slotId > 0 ? name(slotId) : null, quiverId > 0 ? name(quiverId) : null);
+		boolean fromQuiver = shotFromQuiver(weaponName, slotId > 0 ? name(slotId) : null, quiverId > 0 ? name(quiverId) : null);
 		int ammoId = fromQuiver ? quiverId : slotId;
-		// no bolts on at all: the carried ruby and diamond bolts are compared with each other, starting from the first
-		boolean none = ammoId <= 0 || !isBolts(name(ammoId));
+		// no bolts on that the crossbow fires: the carried ruby and diamond bolts are compared with each other, starting
+		// from the first
+		boolean none = ammoId <= 0 || !fires(weaponName, name(ammoId));
 		if (none)
 		{
 			ammoId = -1;
@@ -503,11 +504,12 @@ public class BoltSwapReminderPlugin extends Plugin
 	/**
 	 * The index among the inventory's item names of the bolts to put on, with this weapon, and this in the ammunition slot
 	 * and in Dizana's quiver (null for nothing); -1 for none: the weapon is not a crossbow that fires ruby or diamond
-	 * bolts (e), bolts are on already, a grapple is on for a shortcut, or none of the bolts carried are ones it fires.
+	 * bolts (e), bolts it fires are on already, a grapple is on for a shortcut, or none of the bolts carried are ones it
+	 * fires. Bolts on that it cannot fire (dragon bolts on a Rune crossbow, ascension bolts on a Zaryte) count as none.
 	 */
 	static int toPutOn(String weaponName, String slotName, String quiverName, String[] inventory)
 	{
-		if (!firesGemBolts(weaponName) || holdsGrapple(slotName) || isBolts(slotName) || isBolts(quiverName))
+		if (!firesGemBolts(weaponName) || holdsGrapple(slotName) || fires(weaponName, slotName) || fires(weaponName, quiverName))
 		{
 			return -1;
 		}
@@ -547,18 +549,13 @@ public class BoltSwapReminderPlugin extends Plugin
 
 	/**
 	 * Whether the crossbow shoots the bolts in Dizana's quiver: only when the quiver holds bolts it fires and the
-	 * ammunition slot does not (bolts in the slot are shot first). Ascension bolts in the slot hold nothing back: only
-	 * the ascension crossbows fire them (OSRS Wiki), so a Zaryte crossbow with them on shoots the quiver's rubies.
+	 * ammunition slot does not (bolts in the slot are shot first). Bolts in the slot that it cannot fire hold nothing back:
+	 * ascension bolts (only the ascension crossbows fire them, OSRS Wiki), so a Zaryte crossbow with them on shoots the
+	 * quiver's rubies, and dragon bolts on a Rune crossbow.
 	 */
-	static boolean shotFromQuiver(String slotName, String quiverName)
+	static boolean shotFromQuiver(String weaponName, String slotName, String quiverName)
 	{
-		return firedBolts(quiverName) && !firedBolts(slotName);
-	}
-
-	/** Bolts a crossbow other than the ascension crossbows fires: any bolts but ascension bolts. */
-	static boolean firedBolts(String itemName)
-	{
-		return isBolts(itemName) && !itemName.toLowerCase(Locale.ROOT).contains("ascension bolts");
+		return fires(weaponName, quiverName) && !fires(weaponName, slotName);
 	}
 
 	/** The tiers of metal bolts that the crossbows firing ruby or diamond bolts (e) go up to. */

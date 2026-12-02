@@ -28,10 +28,10 @@ public class AscensionCrossbowTest
 	{
 		// a Zaryte crossbow cannot fire the ascension bolts in the slot: the game shoots the quiver's rubies (with
 		// the crossbows' bolts on, the rubies in Dizana's max cape)
-		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Diamond ascension bolts (e)", "Ruby dragon bolts (e)"));
-		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Ruby dragon bolts (e)", "Diamond ascension bolts (e)"));
-		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Diamond dragon bolts (e)", "Ruby dragon bolts (e)"));
-		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Rada's blessing 4", "Ruby dragon bolts (e)"));
-		assertFalse(BoltSwapReminderPlugin.shotFromQuiver(null, null));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Diamond ascension bolts (e)", "Ruby dragon bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Ruby dragon bolts (e)", "Diamond ascension bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Diamond dragon bolts (e)", "Ruby dragon bolts (e)"));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Rada's blessing 4", "Ruby dragon bolts (e)"));
+		assertFalse(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", null, null));
 	}
 }

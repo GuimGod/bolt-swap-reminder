@@ -99,7 +99,7 @@ public class MonsterIdsTest
 	{
 		// the report of 2026-10-29: a blessing in the ammunition slot, ruby dragon bolts (e) in Dizana's quiver, diamond
 		// dragon bolts (e) in the inventory, a Dragon hunter crossbow (b) and the Salve amulet(ei), at Vorkath
-		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Honourable blessing", "Ruby dragon bolts (e)"));
+		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Honourable blessing", "Ruby dragon bolts (e)"));
 		assertTrue(BoltSwapReminderPlugin.firesGemBolts("Dragon hunter crossbow (b)"));
 		assertEquals(BoltCalc.Bolt.RUBY, BoltSwapReminderPlugin.kind("Ruby dragon bolts (e)"));
 		assertEquals(BoltCalc.Bolt.DIAMOND, BoltSwapReminderPlugin.kind("Diamond dragon bolts (e)"));
