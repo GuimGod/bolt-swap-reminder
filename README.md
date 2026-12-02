@@ -29,6 +29,7 @@ The tests compare the figure with the OSRS Wiki calculator over 1,344 cases (thr
 - It does not click, equip or change anything. It only draws.
 - It says nothing about what a monster is going to do. It reads the health bar the game already shows.
 - It says nothing in a fight with another player, and nothing while the monster's health bar is not showing.
+- It shows nothing unless the weapon you wear is a crossbow that fires ruby or diamond bolts (e): the Adamant crossbow and up (Rune, Dragon, Dragon hunter, Armadyl, Zaryte). Not the Dorgeshuun crossbow, Karil's crossbow, the hunters' crossbows, the ascension crossbows or the crossbows below adamant, and not while a grapple is in your ammunition slot (a shortcut, not a fight). It never points at bolts your crossbow cannot fire, such as dragon bolts with a Rune crossbow.
 
 ## Settings
 

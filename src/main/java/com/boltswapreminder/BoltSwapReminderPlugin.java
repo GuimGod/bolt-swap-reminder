@@ -262,15 +262,15 @@ public class BoltSwapReminderPlugin extends Plugin
 		}
 		// the bolts being shot: the ammunition slot's, or the ones in Dizana's quiver when the slot holds no bolts
 		int slotId = slot == null || slot.getId() <= 0 ? -1 : slot.getId();
+		String weaponName = name(weapon.getId());
+		if (!firesGemBolts(weaponName) || holdsGrapple(slotId > 0 ? name(slotId) : null))
+		{
+			return null; // a crossbow that fires neither kind, or one worn for a grapple shortcut
+		}
 		int quiverId = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT) > 0
 			? client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO) : -1;
 		boolean fromQuiver = shotFromQuiver(slotId > 0 ? name(slotId) : null, quiverId > 0 ? name(quiverId) : null);
 		int ammoId = fromQuiver ? quiverId : slotId;
-		String weaponName = name(weapon.getId());
-		if (!firesGemBolts(weaponName))
-		{
-			return null;
-		}
 		// no bolts on at all: the carried ruby and diamond bolts are compared with each other, starting from the first
 		boolean none = ammoId <= 0 || !isBolts(name(ammoId));
 		if (none)
@@ -278,7 +278,7 @@ public class BoltSwapReminderPlugin extends Plugin
 			ammoId = -1;
 			for (Item item : inventory.getItems())
 			{
-				if (item != null && item.getId() > 0 && kind(name(item.getId())) != null)
+				if (item != null && item.getId() > 0 && kind(weaponName, name(item.getId())) != null)
 				{
 					ammoId = itemManager.canonicalize(item.getId());
 					break;
@@ -297,11 +297,11 @@ public class BoltSwapReminderPlugin extends Plugin
 		}
 		BoltCalc.Bolt otherKind = wornKind == BoltCalc.Bolt.RUBY ? BoltCalc.Bolt.DIAMOND : BoltCalc.Bolt.RUBY;
 		// the other kind under the slot's bolts, in the quiver: taking the slot's off switches to it
-		boolean inQuiver = !none && !fromQuiver && quiverId > 0 && kind(name(quiverId)) == otherKind;
+		boolean inQuiver = !none && !fromQuiver && quiverId > 0 && kind(weaponName, name(quiverId)) == otherKind;
 		int carried = inQuiver ? itemManager.canonicalize(quiverId) : -1;
 		for (Item item : inventory.getItems())
 		{
-			if (carried == -1 && item != null && item.getId() > 0 && kind(name(item.getId())) == otherKind)
+			if (carried == -1 && item != null && item.getId() > 0 && kind(weaponName, name(item.getId())) == otherKind)
 			{
 				carried = itemManager.canonicalize(item.getId());
 				break;
@@ -312,7 +312,7 @@ public class BoltSwapReminderPlugin extends Plugin
 		boolean inPouch = false;
 		if (carried == -1 && !none && pouchSwaps(names(worn), names(inventory)))
 		{
-			carried = pouchBolts(otherKind);
+			carried = pouchBolts(otherKind, weaponName);
 			inPouch = carried != -1;
 		}
 		if (carried == -1)
@@ -425,8 +425,8 @@ public class BoltSwapReminderPlugin extends Plugin
 		return pouch;
 	}
 
-	/** The bolts of this kind in the bolt pouch's four slots, as an item id; -1 for none. */
-	private int pouchBolts(BoltCalc.Bolt kind)
+	/** The bolts of this kind that the crossbow fires in the bolt pouch's four slots, as an item id; -1 for none. */
+	private int pouchBolts(BoltCalc.Bolt kind, String weaponName)
 	{
 		var types = client.getEnum(BOLT_POUCH_TYPES);
 		if (types == null)
@@ -440,7 +440,7 @@ public class BoltSwapReminderPlugin extends Plugin
 				continue;
 			}
 			int item = types.getIntValue(client.getVarbitValue(POUCH_TYPE[i]));
-			if (item > 0 && kind(name(item)) == kind)
+			if (item > 0 && kind(weaponName, name(item)) == kind)
 			{
 				return itemManager.canonicalize(item);
 			}
@@ -474,23 +474,15 @@ public class BoltSwapReminderPlugin extends Plugin
 		}
 		Item weapon = worn.getItem(EquipmentInventorySlot.WEAPON.getSlotIdx());
 		Item slot = worn.getItem(EquipmentInventorySlot.AMMO.getSlotIdx());
-		if (weapon == null || weapon.getId() <= 0 || !firesGemBolts(name(weapon.getId())))
+		if (weapon == null || weapon.getId() <= 0)
 		{
 			return null;
 		}
 		int quiverId = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT) > 0
 			? client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO) : -1;
-		if ((slot != null && slot.getId() > 0 && isBolts(name(slot.getId()))) || (quiverId > 0 && isBolts(name(quiverId))))
-		{
-			return null; // bolts are on
-		}
-		String[] names = new String[inventory.getItems().length];
-		for (int i = 0; i < names.length; i++)
-		{
-			Item item = inventory.getItems()[i];
-			names[i] = item == null || item.getId() <= 0 ? null : name(item.getId());
-		}
-		int at = preferred(names);
+		String[] names = names(inventory);
+		int at = toPutOn(name(weapon.getId()), slot == null || slot.getId() <= 0 ? null : name(slot.getId()),
+			quiverId > 0 ? name(quiverId) : null, names);
 		if (at < 0)
 		{
 			return null;
@@ -499,13 +491,34 @@ public class BoltSwapReminderPlugin extends Plugin
 		return new Reminder(itemManager.canonicalize(inventory.getItems()[at].getId()), kind == null ? "" : label(kind, ""), true, false);
 	}
 
-	/** The index of the bolts to put on among these item names: ruby (e), then diamond (e), then any other bolts; -1 for none. */
-	static int preferred(String[] names)
+	/**
+	 * The index among the inventory's item names of the bolts to put on, with this weapon, and this in the ammunition slot
+	 * and in Dizana's quiver (null for nothing); -1 for none: the weapon is not a crossbow that fires ruby or diamond
+	 * bolts (e), bolts are on already, a grapple is on for a shortcut, or none of the bolts carried are ones it fires.
+	 */
+	static int toPutOn(String weaponName, String slotName, String quiverName, String[] inventory)
+	{
+		if (!firesGemBolts(weaponName) || holdsGrapple(slotName) || isBolts(slotName) || isBolts(quiverName))
+		{
+			return -1;
+		}
+		return preferred(weaponName, inventory);
+	}
+
+	/**
+	 * The index of the bolts to put on among these item names, of the ones this crossbow fires: ruby (e), then diamond (e),
+	 * then any other bolts; -1 for none.
+	 */
+	static int preferred(String weaponName, String[] names)
 	{
 		int diamond = -1;
 		int other = -1;
 		for (int i = 0; i < names.length; i++)
 		{
+			if (!fires(weaponName, names[i]))
+			{
+				continue;
+			}
 			BoltCalc.Bolt kind = kind(names[i]);
 			if (kind == BoltCalc.Bolt.RUBY)
 			{
@@ -539,14 +552,87 @@ public class BoltSwapReminderPlugin extends Plugin
 		return isBolts(itemName) && !itemName.toLowerCase(Locale.ROOT).contains("ascension bolts");
 	}
 
+	/** The tiers of metal bolts that the crossbows firing ruby or diamond bolts (e) go up to. */
+	static final int ADAMANT = 5;
+	static final int RUNITE = 6;
+	static final int DRAGON = 7;
+
 	/**
-	 * True for a crossbow that shoots ruby and diamond bolts (e). The ascension crossbows shoot only ascension bolts, whose
-	 * gem effects trigger half as often (OSRS Wiki, Ascension crossbows): nothing to say for them.
+	 * The highest tier of bolts a crossbow fires (OSRS Wiki, Crossbow (weapon), ammunition table): adamant for the Adamant
+	 * crossbow, runite for the Rune crossbow, dragon for the Dragon, Dragon hunter, Armadyl and Zaryte crossbows (and for
+	 * any crossbow not named here). -1 for a weapon that fires no ruby or diamond bolts (e): the crossbows below adamant,
+	 * the Dorgeshuun crossbow (bolts up to iron, and no tipped bolts but barbed), Karil's crossbow (bolt racks), the hunters'
+	 * crossbows (kebbit and antler bolts), the ascension crossbows (ascension bolts only, whose gem effects trigger half as
+	 * often), and anything that is not a crossbow.
 	 */
-	static boolean firesGemBolts(String weaponName)
+	static int crossbowTier(String weaponName)
 	{
 		String n = weaponName == null ? "" : weaponName.toLowerCase(Locale.ROOT);
-		return n.contains("crossbow") && !n.contains("ascension");
+		if (!n.contains("crossbow") || n.contains("ascension") || n.contains("dorgeshuun") || n.contains("karil")
+			|| n.contains("hunters'") || n.contains("hunter's") || n.equals("crossbow") || n.startsWith("phoenix crossbow"))
+		{
+			return -1;
+		}
+		for (String metal : new String[]{"bronze", "blurite", "iron", "steel", "mithril"})
+		{
+			if (n.startsWith(metal + " crossbow"))
+			{
+				return -1;
+			}
+		}
+		return n.startsWith("adamant crossbow") ? ADAMANT : n.startsWith("rune crossbow") ? RUNITE : DRAGON;
+	}
+
+	/**
+	 * The tier of crossbow these bolts need (OSRS Wiki): dragon for every dragon bolt, runite for runite, onyx, dragonstone
+	 * and broad bolts, adamant for the other metal bolts (ruby and diamond bolts (e) are adamant bolts). None of these
+	 * crossbows fires bone, kebbit, antler or ascension bolts.
+	 */
+	static int boltTier(String boltName)
+	{
+		String n = boltName.toLowerCase(Locale.ROOT);
+		if (n.contains("bone bolts") || n.contains("kebbit bolts") || n.contains("antler bolts") || n.contains("ascension bolts"))
+		{
+			return Integer.MAX_VALUE;
+		}
+		if (n.contains("dragon bolts"))
+		{
+			return DRAGON;
+		}
+		if (n.startsWith("runite bolts") || n.startsWith("onyx bolts") || n.startsWith("dragonstone bolts")
+			|| n.contains("broad bolts"))
+		{
+			return RUNITE;
+		}
+		return ADAMANT;
+	}
+
+	/** Whether this crossbow fires these bolts. */
+	static boolean fires(String weaponName, String boltName)
+	{
+		int tier = crossbowTier(weaponName);
+		return tier >= 0 && isBolts(boltName) && boltTier(boltName) <= tier;
+	}
+
+	/** True for a crossbow that shoots ruby and diamond bolts (e) ({@link #crossbowTier}). */
+	static boolean firesGemBolts(String weaponName)
+	{
+		return crossbowTier(weaponName) >= 0;
+	}
+
+	/**
+	 * True for a grapple in the ammunition slot (the Mith grapple, the Hallowed Sepulchre's Hallowed grapple): the crossbow
+	 * is on for an agility shortcut, not for a fight.
+	 */
+	static boolean holdsGrapple(String slotName)
+	{
+		return slotName != null && slotName.toLowerCase(Locale.ROOT).contains("grapple");
+	}
+
+	/** RUBY or DIAMOND for enchanted bolts of either tier that this crossbow fires, null for anything else. */
+	static BoltCalc.Bolt kind(String weaponName, String itemName)
+	{
+		return fires(weaponName, itemName) ? kind(itemName) : null;
 	}
 
 	static boolean isBolts(String itemName)

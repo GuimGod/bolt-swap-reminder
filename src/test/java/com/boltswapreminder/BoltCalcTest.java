@@ -184,10 +184,10 @@ public class BoltCalcTest
 	@Test
 	public void withNoBoltsOnRubyComesFirstThenDiamondThenAnyOthers()
 	{
-		assertEquals(2, BoltSwapReminderPlugin.preferred(new String[]{"Shark", "Diamond bolts (e)", "Ruby dragon bolts (e)"}));
-		assertEquals(1, BoltSwapReminderPlugin.preferred(new String[]{"Runite bolts", "Diamond dragon bolts (e)", null}));
-		assertEquals(0, BoltSwapReminderPlugin.preferred(new String[]{"Runite bolts", "Dragon bolts (unf)"}));
-		assertEquals(-1, BoltSwapReminderPlugin.preferred(new String[]{"Dragon bolts (unf)", "Shark", null}));
+		assertEquals(2, BoltSwapReminderPlugin.preferred("Zaryte crossbow", new String[]{"Shark", "Diamond bolts (e)", "Ruby dragon bolts (e)"}));
+		assertEquals(1, BoltSwapReminderPlugin.preferred("Zaryte crossbow", new String[]{"Runite bolts", "Diamond dragon bolts (e)", null}));
+		assertEquals(0, BoltSwapReminderPlugin.preferred("Zaryte crossbow", new String[]{"Runite bolts", "Dragon bolts (unf)"}));
+		assertEquals(-1, BoltSwapReminderPlugin.preferred("Zaryte crossbow", new String[]{"Dragon bolts (unf)", "Shark", null}));
 	}
 
 	@Test
