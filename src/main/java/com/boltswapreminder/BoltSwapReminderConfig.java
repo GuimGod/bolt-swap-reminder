@@ -56,7 +56,7 @@ public interface BoltSwapReminderConfig extends Config
 	)
 	default boolean flash()
 	{
-		return true;
+		return false;
 	}
 
 	@Alpha

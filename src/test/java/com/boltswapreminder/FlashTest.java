@@ -26,6 +26,15 @@ public class FlashTest
 	}
 
 	@Test
+	public void theFlashIsOffUntilTurnedOn()
+	{
+		// the box does not flash unless the player turns it on
+		assertFalse(new BoltSwapReminderConfig()
+		{
+		}.flash());
+	}
+
+	@Test
 	public void itDoesNotFlashForInformationOrOutOfAFight()
 	{
 		// "Show the difference all the time": the other bolts still worse, in red
