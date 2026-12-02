@@ -48,6 +48,30 @@ public interface BoltSwapReminderConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "flash",
+		name = "Flash the box",
+		description = "In a fight, make the box flash while the other bolts are the better ones, so the switch is hard to miss. "
+			+ "It does not flash for the difference shown only for information, nor out of a fight",
+		position = 5
+	)
+	default boolean flash()
+	{
+		return true;
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "flashColour",
+		name = "Flash colour",
+		description = "The colour the box flashes to",
+		position = 6
+	)
+	default Color flashColour()
+	{
+		return new Color(40, 200, 40, 220);
+	}
+
+	@ConfigItem(
 		keyName = "reportBug",
 		name = "Bug or suggestion",
 		description = "Click to open a window where you write what is wrong or what you would like. It shows what goes with your words (the monster and the items you wear and carry) and sends it to the plugin's author only when you press Send",

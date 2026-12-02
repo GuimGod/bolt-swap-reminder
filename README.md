@@ -40,6 +40,8 @@ The other bolts are pointed out as soon as they deal more, by any margin and wit
 | Show the difference all the time | Show the other bolts and the difference even while yours are still better ("Diamond -5%", in red), so you can see the switch coming | off |
 | Mark them in the inventory | Outline the better bolts in your inventory | on |
 | Colour | Colour of the outline | cyan |
+| Flash the box | In a fight, the box flashes while the other bolts are the better ones, so the switch is hard to miss. Not for the difference shown only for information, nor for the bolts to put on with no monster around | on |
+| Flash colour | The colour the box flashes to | bright green |
 
 ## Limits
 

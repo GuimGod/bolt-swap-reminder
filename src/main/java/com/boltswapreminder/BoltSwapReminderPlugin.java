@@ -87,19 +87,27 @@ public class BoltSwapReminderPlugin extends Plugin
 		final boolean inQuiver;
 		/** True when those bolts are in the bolt pouch: the pouch is what the inventory outlines. */
 		final boolean inPouch;
+		/** True when it is about the monster being fought; false for the bolts to put on with no monster to compare against. */
+		final boolean fight;
 
 		Reminder(int itemId, String text, boolean better, boolean inQuiver)
 		{
-			this(itemId, text, better, inQuiver, false);
+			this(itemId, text, better, inQuiver, false, true);
 		}
 
 		Reminder(int itemId, String text, boolean better, boolean inQuiver, boolean inPouch)
+		{
+			this(itemId, text, better, inQuiver, inPouch, true);
+		}
+
+		Reminder(int itemId, String text, boolean better, boolean inQuiver, boolean inPouch, boolean fight)
 		{
 			this.itemId = itemId;
 			this.text = text;
 			this.better = better;
 			this.inQuiver = inQuiver;
 			this.inPouch = inPouch;
+			this.fight = fight;
 		}
 
 		/** The item the inventory outlines: the bolts, or the bolt pouch that holds them. */
@@ -488,7 +496,8 @@ public class BoltSwapReminderPlugin extends Plugin
 			return null;
 		}
 		BoltCalc.Bolt kind = kind(names[at]);
-		return new Reminder(itemManager.canonicalize(inventory.getItems()[at].getId()), kind == null ? "" : label(kind, ""), true, false);
+		return new Reminder(itemManager.canonicalize(inventory.getItems()[at].getId()), kind == null ? "" : label(kind, ""), true, false,
+			false, false);
 	}
 
 	/**

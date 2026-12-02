@@ -10,6 +10,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import javax.inject.Inject;
+import net.runelite.api.Client;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.overlay.Overlay;
@@ -18,6 +19,12 @@ import net.runelite.client.ui.overlay.OverlayPosition;
 /** A small movable box, one line high: the icon of the other bolts and the difference. */
 class BoltSwapReminderOverlay extends Overlay
 {
+	/**
+	 * The flash: the box changes colour every 20 client cycles (0.4 seconds), as the reminder box of the Plugin Hub's
+	 * Thrall Helper does.
+	 */
+	static final int FLASH_CYCLES = 20;
+
 	private static final int ICON_H = 22;
 	private static final int PAD = 3;
 	private static final Color BACK = new Color(40, 0, 0, 200);
@@ -27,13 +34,26 @@ class BoltSwapReminderOverlay extends Overlay
 
 	private final BoltSwapReminderPlugin plugin;
 	private final ItemManager itemManager;
+	private final Client client;
+	private final BoltSwapReminderConfig config;
 
 	@Inject
-	BoltSwapReminderOverlay(BoltSwapReminderPlugin plugin, ItemManager itemManager)
+	BoltSwapReminderOverlay(BoltSwapReminderPlugin plugin, ItemManager itemManager, Client client, BoltSwapReminderConfig config)
 	{
 		this.plugin = plugin;
 		this.itemManager = itemManager;
+		this.client = client;
+		this.config = config;
 		setPosition(OverlayPosition.TOP_LEFT);
+	}
+
+	/**
+	 * Whether the box shows the flash colour now: only with the option on, in a fight, while the other bolts are the better
+	 * ones, and on every other stretch of {@link #FLASH_CYCLES} client cycles.
+	 */
+	static boolean flashNow(BoltSwapReminderPlugin.Reminder reminder, boolean flash, int gameCycle)
+	{
+		return flash && reminder.better && reminder.fight && Math.floorMod(gameCycle, 2 * FLASH_CYCLES) >= FLASH_CYCLES;
 	}
 
 	@Override
@@ -54,7 +74,8 @@ class BoltSwapReminderOverlay extends Overlay
 		int w = PAD + iconW + (iconW > 0 ? PAD : 0) + fm.stringWidth(text) + PAD;
 		// green once the other bolts are the better ones; red while they are still worse and the difference is only shown for information
 		Color colour = reminder.better ? BETTER : NOT_YET;
-		graphics.setColor(reminder.better ? BETTER_BACK : BACK);
+		graphics.setColor(flashNow(reminder, config.flash(), client.getGameCycle()) ? config.flashColour()
+			: reminder.better ? BETTER_BACK : BACK);
 		graphics.fillRect(0, 0, w, h);
 		graphics.setColor(colour);
 		graphics.drawRect(0, 0, w - 1, h - 1);
