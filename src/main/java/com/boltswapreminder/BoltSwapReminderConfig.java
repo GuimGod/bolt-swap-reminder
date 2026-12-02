@@ -50,7 +50,7 @@ public interface BoltSwapReminderConfig extends Config
 	@ConfigItem(
 		keyName = "flash",
 		name = "Flash the box",
-		description = "In a fight, make the box flash while the other bolts are the better ones, so the switch is hard to miss. "
+		description = "In a fight, make the box (and the outline in the inventory) flash while the other bolts are the better ones, so the switch is hard to miss. "
 			+ "It does not flash for the difference shown only for information, nor out of a fight",
 		position = 5
 	)
@@ -63,7 +63,7 @@ public interface BoltSwapReminderConfig extends Config
 	@ConfigItem(
 		keyName = "flashColour",
 		name = "Flash colour",
-		description = "The colour the box flashes to",
+		description = "The colour the box and the outline in the inventory flash to",
 		position = 6
 	)
 	default Color flashColour()
