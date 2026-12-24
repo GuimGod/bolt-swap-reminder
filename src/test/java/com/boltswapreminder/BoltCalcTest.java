@@ -128,11 +128,18 @@ public class BoltCalcTest
 	@Test
 	public void theRubyEffectFollowsTheMonstersHealth()
 	{
-		assertEquals(100, BoltCalc.rubyHit(2000, false));
-		assertEquals(110, BoltCalc.rubyHit(2000, true));
-		assertEquals(51, BoltCalc.rubyHit(255, false));
-		assertEquals(56, BoltCalc.rubyHit(255, true));
-		assertEquals(2, BoltCalc.rubyHit(10, false));
+		assertEquals(100, BoltCalc.rubyHit(at(2000), false));
+		assertEquals(110, BoltCalc.rubyHit(at(2000), true));
+		assertEquals(51, BoltCalc.rubyHit(at(255), false));
+		assertEquals(56, BoltCalc.rubyHit(at(255), true));
+		assertEquals(2, BoltCalc.rubyHit(at(10), false));
+	}
+
+	private static BoltCalc.Target at(int hitpoints)
+	{
+		BoltCalc.Target t = new BoltCalc.Target();
+		t.hitpoints = hitpoints;
+		return t;
 	}
 
 	@Test

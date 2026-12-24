@@ -24,15 +24,16 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import net.runelite.api.Client;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
-import net.runelite.api.NPC;
 import net.runelite.api.Player;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.util.LinkBrowser;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -43,8 +44,8 @@ import okhttp3.Response;
 
 /**
  * The window of "Bug or suggestion": the player's words, and under them what goes with them (the
- * monster, the items worn and carried, by id), exactly as it is sent. Nothing goes until the
- * player presses a button, and it carries no name of the player or of the account.
+ * monster fought, now or last, the items worn and carried, by id), exactly as it is sent. Nothing goes
+ * until the player presses a button, and it carries no name of the player or of the account.
  */
 final class ReportWindow
 {
@@ -61,17 +62,42 @@ final class ReportWindow
 	private static final int LONGEST_BODY_IN_A_LINK = 5500;
 	private static final Color GOOD = new Color(0, 200, 83);
 	private static final Color BAD = new Color(255, 82, 82);
+	/** What the button says while it is off for want of words. */
+	static final String WRITE_FIRST = "Write what is wrong first";
+
+	/** The window on the screen, or the last one there was. Only on the Swing thread. */
+	private static JDialog shown;
+	/** Of what the window holds: whether there are words in it not sent yet, or on their way. */
+	private static final String UNSENT = "unsent";
 
 	private ReportWindow()
 	{
 	}
 
-	/** What the game shows now, for whoever reads the report. Call it on the client thread. */
-	static String context(Client client, NPC monster)
+	/** A monster a report is about, by the game's name and id for it. */
+	static final class Monster
+	{
+		final String name;
+		final int id;
+
+		Monster(String name, int id)
+		{
+			this.name = name;
+			this.id = id;
+		}
+	}
+
+	/**
+	 * What the game shows now, for whoever reads the report. Call it on the client thread.
+	 *
+	 * @param monster the monster it is about, null for none
+	 * @param now     whether it is still being fought; false for the last one, once its fight is over
+	 */
+	static String context(Client client, Monster monster, boolean now)
 	{
 		StringBuilder out = new StringBuilder();
-		out.append("Monster: ").append(monster == null || monster.getName() == null ? "none"
-			: monster.getName() + " (id " + monster.getId() + ")").append('\n');
+		out.append("Monster: ").append(monster == null || monster.name == null ? "none"
+			: monster.name + " (id " + monster.id + ")" + (now ? "" : ", the last one fought")).append('\n');
 		out.append("Worn (item ids): ").append(ids(client.getItemContainer(InventoryID.WORN))).append('\n');
 		out.append("Inventory (item ids): ").append(ids(client.getItemContainer(InventoryID.INV))).append('\n');
 		Player player = client.getLocalPlayer();
@@ -137,11 +163,65 @@ final class ReportWindow
 		}
 	}
 
-	/** Opens the window. Call it on the Swing thread. */
+	/**
+	 * Whether a change of the settings is the player's click on "Bug or suggestion", either way the box goes. RuneLite tells
+	 * of a change also when it loads a profile where the box is the other way, by hand or on login, and when it writes the
+	 * default into a profile that had none: those come on its executor, a click on the Swing thread. The setting's own Reset
+	 * writes the default over no value. The Reset of all the settings looks like a click; the plugin's resetConfiguration
+	 * comes after it.
+	 */
+	static boolean clicked(ConfigChanged event, String group)
+	{
+		return group.equals(event.getGroup()) && "reportBug".equals(event.getKey()) && event.getOldValue() != null
+			&& event.getNewValue() != null && SwingUtilities.isEventDispatchThread();
+	}
+
+	/** Opens the window, or brings the one already open to the front, with what is written in it. Call it on the Swing thread. */
 	static void open(Component over, String monster, String context, OkHttpClient http)
 	{
+		JDialog dialog = window(over, monster, context, http);
+		if (dialog.isVisible())
+		{
+			dialog.toFront();
+		}
+		else
+		{
+			dialog.setVisible(true);
+		}
+	}
+
+	/**
+	 * The window already open or, with none, a new one, not on the screen yet. The open one keeps the words not sent yet and
+	 * the monster they are about; with none, it goes on to the monster and the items of now.
+	 */
+	static JDialog window(Component over, String monster, String context, OkHttpClient http)
+	{
+		if (shown != null && shown.isDisplayable())
+		{
+			if (!Boolean.TRUE.equals(((JComponent) shown.getContentPane()).getClientProperty(UNSENT)))
+			{
+				shown.setContentPane(content(monster, context, http, shown::dispose));
+				shown.revalidate();
+			}
+			return shown;
+		}
 		Window owner = over == null ? null : SwingUtilities.getWindowAncestor(over);
 		final JDialog dialog = new JDialog(owner, PLUGIN + ": bug or suggestion");
+		// closed from its corner it is gone too, not hidden: the next click opens another
+		dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		dialog.setContentPane(content(monster, context, http, dialog::dispose));
+		dialog.pack();
+		dialog.setLocationRelativeTo(owner);
+		shown = dialog;
+		return dialog;
+	}
+
+	/** What the window holds. "Send the report" is on only while something is written and none is on its way. */
+	static JPanel content(String monster, String context, OkHttpClient http, Runnable closing)
+	{
+		final JPanel all = new JPanel();
+		final JButton send = new JButton("Send the report");
+		final boolean[] sending = {false};
 		final JTextArea words = new JTextArea(5, 46);
 		words.setLineWrap(true);
 		words.setWrapStyleWord(true);
@@ -151,12 +231,21 @@ final class ReportWindow
 		sent.setWrapStyleWord(true);
 		sent.setText(body("", context));
 		sent.setCaretPosition(0);
+		final Runnable light = () ->
+		{
+			boolean written = !words.getText().trim().isEmpty();
+			send.setEnabled(written && !sending[0]);
+			send.setToolTipText(written ? null : WRITE_FIRST);
+			all.putClientProperty(UNSENT, written || sending[0]);
+		};
+		light.run();
 		words.getDocument().addDocumentListener(new DocumentListener()
 		{
 			private void again()
 			{
 				sent.setText(body(words.getText(), context));
 				sent.setCaretPosition(0);
+				light.run();
 			}
 
 			@Override
@@ -178,10 +267,10 @@ final class ReportWindow
 			}
 		});
 		final JLabel said = new JLabel(" ");
-		final JButton send = new JButton("Send the report");
 		send.addActionListener(e ->
 		{
-			send.setEnabled(false);
+			sending[0] = true;
+			light.run();
 			said.setForeground(null);
 			said.setText("Sending...");
 			FormBody form = new FormBody.Builder()
@@ -210,7 +299,14 @@ final class ReportWindow
 				{
 					said.setForeground(went ? GOOD : BAD);
 					said.setText(went ? "Sent. Thank you." : "It did not go. Try again, or use one of the other two.");
-					send.setEnabled(!went);
+					sending[0] = false;
+					light.run();
+					if (went)
+					{
+						// that one is sent: on again when something else is written
+						send.setEnabled(false);
+						all.putClientProperty(UNSENT, false);
+					}
 				}
 			});
 		});
@@ -237,13 +333,12 @@ final class ReportWindow
 			}
 		});
 		JButton close = new JButton("Close");
-		close.addActionListener(e -> dialog.dispose());
+		close.addActionListener(e -> closing.run());
 		JPanel buttons = new JPanel();
 		buttons.add(send);
 		buttons.add(post);
 		buttons.add(copy);
 		buttons.add(close);
-		JPanel all = new JPanel();
 		all.setLayout(new BoxLayout(all, BoxLayout.Y_AXIS));
 		all.setBorder(new EmptyBorder(10, 10, 10, 10));
 		all.add(left(new JLabel("What is wrong, or what would you like? Say what you expected instead.")));
@@ -257,10 +352,7 @@ final class ReportWindow
 		all.add(left(new JLabel("\"Send\" sends what is above, and nothing else, to the plugin's author. Nothing goes until you press it.")));
 		all.add(left(said));
 		all.add(left(buttons));
-		dialog.setContentPane(all);
-		dialog.pack();
-		dialog.setLocationRelativeTo(owner);
-		dialog.setVisible(true);
+		return all;
 	}
 
 	private static <T extends JComponent> T left(T component)

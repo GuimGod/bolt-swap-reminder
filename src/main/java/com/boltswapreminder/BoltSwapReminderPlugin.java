@@ -18,6 +18,7 @@ import net.runelite.api.GameState;
 import net.runelite.api.Item;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
+import net.runelite.api.ParamID;
 import net.runelite.api.Player;
 import net.runelite.api.Prayer;
 import net.runelite.api.Skill;
@@ -27,6 +28,7 @@ import net.runelite.api.events.GameTick;
 import net.runelite.api.events.HitsplatApplied;
 import net.runelite.api.events.NpcChanged;
 import net.runelite.api.events.NpcDespawned;
+import net.runelite.api.events.NpcSpawned;
 import net.runelite.api.events.StatChanged;
 import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.gameval.DBTableID;
@@ -155,6 +157,7 @@ public class BoltSwapReminderPlugin extends Plugin
 	private int lastAttack = -1;
 	private int lastHealth;
 	private int taskId = -1;
+	private int taskBossId = -1;
 	private String taskName;
 
 	@Provides
@@ -198,7 +201,11 @@ public class BoltSwapReminderPlugin extends Plugin
 				&& !fightingPlayer(client.getTickCount()))
 			{
 				found = work();
-				if (found == null)
+				if (fightingImmune())
+				{
+					found = null;
+				}
+				else if (found == null)
 				{
 					found = boltsToPutOn();
 				}
@@ -226,6 +233,7 @@ public class BoltSwapReminderPlugin extends Plugin
 			}
 			lastNpc = (NPC) interacting;
 			lastAttack = tick;
+			remember(lastNpc);
 		}
 		else if (lastNpc == null || !remembered(tick, lastAttack) || lastNpc.isDead())
 		{
@@ -275,8 +283,7 @@ public class BoltSwapReminderPlugin extends Plugin
 		{
 			return null; // a crossbow that fires neither kind, or one worn for a grapple shortcut
 		}
-		int quiverId = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT) > 0
-			? client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO) : -1;
+		int quiverId = quiverAmmo(worn);
 		boolean fromQuiver = shotFromQuiver(weaponName, slotId > 0 ? name(slotId) : null, quiverId > 0 ? name(quiverId) : null);
 		int ammoId = fromQuiver ? quiverId : slotId;
 		// no bolts on that the crossbow fires: the carried ruby and diamond bolts are compared with each other, starting
@@ -337,8 +344,6 @@ public class BoltSwapReminderPlugin extends Plugin
 			Prayer.SHARP_EYE, 5);
 		shot.prayerStrength = 100 + prayer(Prayer.RIGOUR, 23, Prayer.DEADEYE, 18, Prayer.EAGLE_EYE, 15, Prayer.HAWK_EYE, 10,
 			Prayer.SHARP_EYE, 5);
-		String head = "";
-		String neck = "";
 		for (Item item : worn.getItems())
 		{
 			if (item == null || item.getId() <= 0)
@@ -350,31 +355,22 @@ public class BoltSwapReminderPlugin extends Plugin
 			{
 				shot.rangedAttack += stats.getEquipment().getArange();
 				shot.rangedStrength += stats.getEquipment().getRstr();
-				if (stats.getEquipment().getSlot() == EquipmentInventorySlot.HEAD.getSlotIdx())
-				{
-					head = name(item.getId());
-				}
-				else if (stats.getEquipment().getSlot() == EquipmentInventorySlot.AMULET.getSlotIdx())
-				{
-					neck = name(item.getId());
-				}
 			}
 		}
 		var weaponStats = itemManager.getItemStats(weapon.getId());
 		shot.speed = weaponStats == null || weaponStats.getEquipment() == null || weaponStats.getEquipment().getAspeed() <= 0
 			? 6 : weaponStats.getEquipment().getAspeed();
-		shot.zaryte = weaponName.toLowerCase(Locale.ROOT).contains("zaryte crossbow");
 		shot.kandarinDiary = client.getVarbitValue(VarbitID.KANDARIN_DIARY_HARD_COMPLETE) == 1;
-		int[] bonus = headOrNeck(head, neck, monster.undead, Boolean.TRUE.equals(data.onTask(taskName(), monster)));
-		shot.bonusNumerator = bonus[0];
-		shot.bonusDenominator = bonus[1];
+		int displayed = client.getVarpValue(VarPlayerID.HPBAR_HUD_NPC) == npc.getId()
+			? client.getVarbitValue(VarbitID.HPBAR_HUD_BASEHP) : 0;
+		boolean awakened = DefenceDrains.awakened(npc.getId(), monster.hitpoints, displayed);
+		boolean onTask = onTask(data, client.getVarpValue(VarPlayerID.SLAYER_COUNT),
+			client.getVarpValue(VarPlayerID.SLAYER_TARGET) == BOSS_TASK, client.getVarbitValue(VarbitID.SLAYER_MASTER),
+			client.getVarbitValue(VarbitID.INSIDE_WILDERNESS) == 1, taskName(), monster, awakened);
+		gearEffects(shot, weaponName, names(worn), monster, onTask);
 
-		BoltCalc.Target target = new BoltCalc.Target();
-		target.defenceLevel = defenceNow(npc, monster);
-		target.heavyDefence = monster.heavyDefence;
-		target.flatArmour = monster.flatArmour;
-		target.hitpoints = lastHealth;
-		target.endlessHealth = npc.getId() == GEMSTONE_CRAB;
+		BoltCalc.Target target = target(npc.getId(), monster,
+			defenceNow(npc, monster, awakened, awakened ? displayed : monster.hitpoints), lastHealth);
 
 		if (fromQuiver)
 		{
@@ -400,6 +396,24 @@ public class BoltSwapReminderPlugin extends Plugin
 		return new Reminder(carried, label(otherKind, gainText(gain)), gain >= MINIMUM_GAIN, inQuiver, inPouch);
 	}
 
+	/** Whether the monster being fought takes nothing from the bolts: then neither kind is worth pointing out. */
+	private boolean fightingImmune()
+	{
+		BoltData.Monster monster = lastNpc == null ? null : data.monster(lastNpc.getId());
+		ItemContainer worn = client.getItemContainer(InventoryID.WORN);
+		return monster != null && worn != null && immune(monster.rule, names(worn));
+	}
+
+	/**
+	 * Whether a monster takes nothing from ruby and diamond bolts: one immune to them, or a vampyre of the second tier
+	 * without Efaritay's aid worn (OSRS Wiki, Efaritay's aid).
+	 */
+	static boolean immune(BoltCalc.Rule rule, String[] worn)
+	{
+		return rule == BoltCalc.Rule.IMMUNE
+			|| rule == BoltCalc.Rule.VAMPYRE && !java.util.Arrays.asList(worn).contains("Efaritay's aid");
+	}
+
 	/** The names of a container's items, null for an empty slot. */
 	private String[] names(ItemContainer container)
 	{
@@ -412,9 +426,30 @@ public class BoltSwapReminderPlugin extends Plugin
 		return out;
 	}
 
+	/** The ammunition Dizana's quiver shoots, as an item id; -1 for none, or when no quiver is worn. */
+	private int quiverAmmo(ItemContainer worn)
+	{
+		Item cape = worn.getItem(EquipmentInventorySlot.CAPE.getSlotIdx());
+		boolean quiverWorn = cape != null && cape.getId() > 0
+			&& itemManager.getItemComposition(cape.getId()).getIntValue(ParamID.QUIVER_AMMO_AVAILABLE) == 1;
+		return quiverInUse(quiverWorn, client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT))
+			? client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO) : -1;
+	}
+
 	/**
-	 * Whether the bolt pouch can swap bolts in: it is in the inventory, and Dizana's quiver (any of its kinds) is neither
-	 * worn nor carried, since with the quiver on the player the pouch cannot change the ammunition (OSRS Wiki, Bolt pouch).
+	 * Whether the ammunition kept in Dizana's quiver is shot: only with the quiver worn, as RuneLite's Ammo plugin reads
+	 * the same varps (the cape's QUIVER_AMMO_AVAILABLE is 1), and with some of it there. The quiver keeps its ammunition
+	 * in the inventory and in the bank.
+	 */
+	static boolean quiverInUse(boolean quiverWorn, int amount)
+	{
+		return quiverWorn && amount > 0;
+	}
+
+	/**
+	 * Whether the bolt pouch can swap bolts in: it is in the inventory, and Dizana's quiver (any of its kinds, the max cape
+	 * with it too) is neither worn nor carried, since with the quiver on the player the pouch cannot change the ammunition
+	 * (OSRS Wiki, Bolt pouch).
 	 */
 	static boolean pouchSwaps(String[] worn, String[] inventory)
 	{
@@ -424,7 +459,7 @@ public class BoltSwapReminderPlugin extends Plugin
 			for (String n : names)
 			{
 				String lower = n == null ? "" : n.toLowerCase(Locale.ROOT);
-				if (lower.contains("dizana's quiver"))
+				if (lower.contains("dizana's quiver") || lower.startsWith("dizana's max cape"))
 				{
 					return false;
 				}
@@ -487,8 +522,7 @@ public class BoltSwapReminderPlugin extends Plugin
 		{
 			return null;
 		}
-		int quiverId = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT) > 0
-			? client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO) : -1;
+		int quiverId = quiverAmmo(worn);
 		String[] names = names(inventory);
 		int at = toPutOn(name(weapon.getId()), slot == null || slot.getId() <= 0 ? null : name(slot.getId()),
 			quiverId > 0 ? name(quiverId) : null, names);
@@ -664,30 +698,97 @@ public class BoltSwapReminderPlugin extends Plugin
 		return null;
 	}
 
-	/**
-	 * What the helmet or the amulet does to a ranged shot, as numerator and denominator: the Salve
-	 * amulet (ei) or (i) against the undead; otherwise an imbued Slayer helmet on a task.
-	 */
-	static int[] headOrNeck(String head, String neck, boolean undead, boolean onTask)
+	/** What the worn items do to a shot at this monster beyond the ranged bonuses in the item stats. */
+	static void gearEffects(BoltCalc.Shot shot, String weaponName, String[] worn, BoltData.Monster monster, boolean onTask)
 	{
-		String amulet = neck == null ? "" : neck.replace(" ", "");
-		if (undead && amulet.startsWith("Salveamulet"))
+		String weapon = weaponName == null ? "" : weaponName.toLowerCase(Locale.ROOT);
+		shot.zaryte = weapon.contains("zaryte crossbow");
+		shot.dragonHunter = weapon.contains("dragon hunter crossbow");
+		shot.voidSet = voidSet(worn);
+		if (chargedQuiver(worn))
 		{
-			if (amulet.endsWith("(ei)"))
+			// on top of the item stats, for the bolts shot from either ammunition slot (OSRS Wiki, Dizana's quiver)
+			shot.rangedAttack += 10;
+			shot.rangedStrength += 1;
+		}
+		int[] bonus = headOrNeck(worn, monster.name, monster.undead, onTask);
+		shot.bonusNumerator = bonus[0];
+		shot.bonusDenominator = bonus[1];
+	}
+
+	/** The monster's side of the comparison. */
+	static BoltCalc.Target target(int npcId, BoltData.Monster monster, int defence, int hitpoints)
+	{
+		BoltCalc.Target target = new BoltCalc.Target();
+		target.defenceLevel = defence;
+		target.heavyDefence = monster.heavyDefence;
+		target.flatArmour = monster.flatArmour;
+		target.dragon = monster.dragon;
+		target.rule = monster.rule;
+		target.hitpoints = hitpoints;
+		target.endlessHealth = npcId == GEMSTONE_CRAB;
+		return target;
+	}
+
+	/**
+	 * What the amulet or the helmet does to a ranged shot, as numerator and denominator: the Amulet of avarice against
+	 * revenants; the Salve amulet (ei) or (i) against the undead; otherwise an imbued Slayer helmet, or V's helm, which
+	 * acts as one, on a task.
+	 */
+	static int[] headOrNeck(String[] worn, String monster, boolean undead, boolean onTask)
+	{
+		int[] helmet = {1, 1};
+		int[] amulet = null;
+		for (String item : worn)
+		{
+			String n = item == null ? "" : item.toLowerCase(Locale.ROOT).replace(" (l)", "");
+			if (n.equals("amulet of avarice") && monster.startsWith("Revenant") || undead && n.replace(" ", "").equals("salveamulet(ei)"))
 			{
-				return new int[]{6, 5};
+				amulet = new int[]{6, 5};
 			}
-			if (amulet.endsWith("(i)"))
+			else if (undead && n.replace(" ", "").equals("salveamulet(i)"))
 			{
-				return new int[]{7, 6};
+				amulet = new int[]{7, 6};
+			}
+			else if (onTask && (n.equals("v's helm") || n.endsWith("(i)") && (n.contains("slayer helmet") || n.startsWith("black mask"))))
+			{
+				helmet = new int[]{23, 20};
 			}
 		}
-		String helmet = head == null ? "" : head.toLowerCase(Locale.ROOT);
-		if (onTask && helmet.endsWith("(i)") && (helmet.contains("slayer helmet") || helmet.startsWith("black mask")))
+		return amulet != null ? amulet : helmet;
+	}
+
+	/** The Void Knight ranged set worn: 0 for none, 1 for the set, 2 with both the elite top and the elite robe. */
+	static int voidSet(String[] worn)
+	{
+		boolean helm = false;
+		boolean gloves = false;
+		int top = 0;
+		int robe = 0;
+		for (String item : worn)
 		{
-			return new int[]{23, 20};
+			String n = item == null ? "" : item;
+			helm |= n.startsWith("Void ranger helm");
+			gloves |= n.startsWith("Void knight gloves");
+			top = n.startsWith("Elite void top") ? 2 : n.startsWith("Void knight top") ? 1 : top;
+			robe = n.startsWith("Elite void robe") ? 2 : n.startsWith("Void knight robe") ? 1 : robe;
 		}
-		return new int[]{1, 1};
+		return helm && gloves ? Math.min(top, robe) : 0;
+	}
+
+	/** Whether a charged Dizana's quiver is worn: the uncharged one has a name of its own. */
+	static boolean chargedQuiver(String[] worn)
+	{
+		for (String item : worn)
+		{
+			// the blessed one was "Blessed dizana's quiver" until 19 August 2026
+			String n = item == null ? "" : item.toLowerCase(Locale.ROOT).replace(" (l)", "");
+			if (n.equals("dizana's quiver") || n.equals("blessed dizana's quiver") || n.equals("dizana's max cape"))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** The notice: the bolts' name and the difference, "Ruby +15%". */
@@ -728,7 +829,39 @@ public class BoltSwapReminderPlugin extends Plugin
 		return 0;
 	}
 
-	/** The name of the current Slayer task, from the game's own table; null when there is none or it cannot be read. */
+	/** The game's Slayer task id of the boss tasks (OSRS Wiki, RuneScape:Varplayer/395: "A value of 98 corresponds to boss tasks"). */
+	static final int BOSS_TASK = 98;
+	/** The Slayer masters by the game's SLAYER_MASTER varbit: Krystilia 7 (RuneLite's Slayer plugin), Konar 8. */
+	static final int KRYSTILIA = 7;
+	static final int KONAR = 8;
+
+	/**
+	 * Whether the monster is of the player's Slayer task, as far as the game tells; false when that is not known. A task
+	 * of Krystilia's counts only inside the Wilderness, and the awakened fights of Desert Treasure II's bosses never do
+	 * (OSRS Wiki, Slayer helmet, 2026-12-24). A boss task is of the boss the game names ({@link BoltData#onBossTask}), any
+	 * other of the task's category ({@link BoltData#onTask}). Konar's area is not checked: nothing tells where it is.
+	 *
+	 * @param remaining the game's SLAYER_COUNT
+	 * @param bossTask  whether the game's SLAYER_TARGET is the boss task
+	 * @param master    the game's SLAYER_MASTER
+	 * @param taskName  the task's name in the game's table; for a boss task, the boss's
+	 */
+	static boolean onTask(BoltData data, int remaining, boolean bossTask, int master, boolean inWilderness, String taskName,
+		BoltData.Monster monster, boolean awakened)
+	{
+		if (remaining <= 0 || awakened || master == KRYSTILIA && !inWilderness)
+		{
+			return false;
+		}
+		return bossTask ? BoltData.onBossTask(taskName, monster, master == KONAR)
+			: Boolean.TRUE.equals(data.onTask(taskName, monster));
+	}
+
+	/**
+	 * The name of the current Slayer task, from the game's own table; null when there is none or it cannot be read. For a
+	 * boss task, the boss's: the game's SLAYER_TARGET_BOSSID indexes it in the table of boss tasks, whose row points at the
+	 * task named (as RuneLite's Slayer plugin reads it).
+	 */
 	private String taskName()
 	{
 		if (client.getVarpValue(VarPlayerID.SLAYER_COUNT) <= 0)
@@ -736,17 +869,31 @@ public class BoltSwapReminderPlugin extends Plugin
 			return null;
 		}
 		int id = client.getVarpValue(VarPlayerID.SLAYER_TARGET);
-		if (id == taskId)
+		int boss = id == BOSS_TASK ? client.getVarbitValue(VarbitID.SLAYER_TARGET_BOSSID) : -1;
+		if (id == taskId && boss == taskBossId)
 		{
 			return taskName;
 		}
 		String found = null;
 		try
 		{
-			List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTask.ID, DBTableID.SlayerTask.COL_ID, 0, id);
-			if (rows != null && !rows.isEmpty())
+			Integer row = null;
+			if (id == BOSS_TASK)
 			{
-				Object[] field = client.getDBTableField(rows.get(0), DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0);
+				List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTaskSublist.ID,
+					DBTableID.SlayerTaskSublist.COL_TASK_SUBTABLE_ID, 0, boss);
+				Object[] task = rows == null || rows.isEmpty() ? null
+					: client.getDBTableField(rows.get(0), DBTableID.SlayerTaskSublist.COL_TASK, 0);
+				row = task != null && task.length > 0 && task[0] instanceof Integer ? (Integer) task[0] : null;
+			}
+			else
+			{
+				List<Integer> rows = client.getDBRowsByValue(DBTableID.SlayerTask.ID, DBTableID.SlayerTask.COL_ID, 0, id);
+				row = rows == null || rows.isEmpty() ? null : rows.get(0);
+			}
+			if (row != null)
+			{
+				Object[] field = client.getDBTableField(row, DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0);
 				found = field != null && field.length > 0 && field[0] != null ? field[0].toString() : null;
 			}
 		}
@@ -755,6 +902,7 @@ public class BoltSwapReminderPlugin extends Plugin
 			log.debug("could not read the slayer task", e);
 		}
 		taskId = id;
+		taskBossId = boss;
 		taskName = found;
 		return found;
 	}
@@ -763,42 +911,103 @@ public class BoltSwapReminderPlugin extends Plugin
 	private boolean fightingPlayer(int tick)
 	{
 		Player me = client.getLocalPlayer();
-		boolean now = me.getInteracting() instanceof Player;
-		if (!now)
+		boolean targeted = false;
+		for (Player other : client.getTopLevelWorldView().players())
 		{
-			for (Player other : client.getTopLevelWorldView().players())
+			if (other != null && other != me && other.getInteracting() == me)
 			{
-				if (other != null && other != me && other.getInteracting() == me)
-				{
-					now = true;
-					break;
-				}
+				targeted = true;
+				break;
 			}
 		}
-		if (now)
+		// the Wilderness, or wherever the game sets its PvP area varbit (a PvP world), as RuneLite's Player Indicators does
+		boolean pvpArea = client.getVarbitValue(VarbitID.INSIDE_WILDERNESS) == 1 || client.getVarbitValue(VarbitID.PVP_AREA_CLIENT) == 1;
+		if (playerFightNow(pvpArea, me.getInteracting() instanceof Player, targeted))
 		{
 			lastPlayerFight = tick;
 		}
 		return lastPlayerFight >= 0 && tick - lastPlayerFight <= PLAYER_FIGHT_TICKS;
 	}
 
+	/**
+	 * Whether this tick is one of a fight with a player. The game's "interacting" is also following and trading (RuneLite
+	 * API, Actor.getInteracting: "Targetting a player to trade; Following a player"), so outside the places where players
+	 * can attack each other a player targeting the player, or targeted, is a friend following.
+	 */
+	static boolean playerFightNow(boolean pvpArea, boolean targetingPlayer, boolean targetedByPlayer)
+	{
+		return pvpArea && (targetingPlayer || targetedByPlayer);
+	}
+
 	@Inject
 	private okhttp3.OkHttpClient reportHttp;
+
+	/** The last monster fought, for a report written after the fight; null before the first. */
+	private ReportWindow.Monster lastFought;
+
+	/** Whether this is a monster: one of the table, or with a combat level. A banker or a pet is not. */
+	private boolean isMonster(NPC npc)
+	{
+		return npc != null && npc.getName() != null
+			&& (npc.getCombatLevel() > 0 || data != null && data.monster(npc.getId()) != null);
+	}
+
+	/** Keeps the monster the player has as the target. */
+	private void remember(NPC target)
+	{
+		if (isMonster(target))
+		{
+			lastFought = new ReportWindow.Monster(target.getName(), target.getId());
+		}
+	}
+
+	/** The monster a report is about: the one being fought or, with none, the last one. */
+	ReportWindow.Monster reportMonster()
+	{
+		return isMonster(lastNpc) ? new ReportWindow.Monster(lastNpc.getName(), lastNpc.getId()) : lastFought;
+	}
+
+	/** A click on "Bug or suggestion" whose window has not opened yet. Only on the Swing thread. */
+	private boolean reportAsked;
 
 	/** "Bug or suggestion" in the settings works as a button: each click opens the report window, whichever way the box ends up. */
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
-		if ("boltswapreminder".equals(event.getGroup()) && "reportBug".equals(event.getKey()) && event.getNewValue() != null)
+		if (ReportWindow.clicked(event, "boltswapreminder"))
 		{
+			reportAsked = true;
 			clientThread.invokeLater(() ->
 			{
-				final NPC monster = lastNpc;
-				final String name = monster == null ? null : monster.getName();
-				final String context = ReportWindow.context(client, monster);
-				javax.swing.SwingUtilities.invokeLater(() -> ReportWindow.open(client.getCanvas(), name, context, reportHttp));
+				final ReportWindow.Monster monster = reportMonster();
+				final String name = monster == null ? null : monster.name;
+				final String context = ReportWindow.context(client, monster, isMonster(lastNpc));
+				javax.swing.SwingUtilities.invokeLater(() ->
+				{
+					if (reportAsked)
+					{
+						reportAsked = false;
+						showReport(name, context);
+					}
+				});
 			});
 		}
+	}
+
+	/**
+	 * The settings' "Reset" puts "Bug or suggestion" back with all the others, which looks like a click on it, and calls
+	 * this right after: no report was asked for.
+	 */
+	@Override
+	public void resetConfiguration()
+	{
+		reportAsked = false;
+	}
+
+	/** Opens the report window. On the Swing thread. */
+	void showReport(String monster, String context)
+	{
+		ReportWindow.open(client.getCanvas(), monster, context, reportHttp);
 	}
 
 	/** The Defence drains counted on each monster around ({@link DrainTracker}). */
@@ -819,7 +1028,7 @@ public class BoltSwapReminderPlugin extends Plugin
 	private boolean specDealtDamage;
 	private final List<Integer> specHits = new ArrayList<>();
 
-	/** Ticks from the Special Attack Counter sending a party message to it coming here (measured: 116 of 118 Ralos). */
+	/** Ticks from the Special Attack Counter sending a party message to it coming here. */
 	static final int PARTY_MESSAGE_TICKS = 1;
 
 	/**
@@ -852,15 +1061,38 @@ public class BoltSwapReminderPlugin extends Plugin
 	}
 
 	/**
+	 * The Defence a monster has before any special attack: the table's, except for the Desert Treasure II bosses. Their
+	 * awakened forms share the NPC id and have more, and Vardorvis loses it evenly with his hitpoints (OSRS Wiki,
+	 * Vardorvis; the levels are the OSRS Wiki DPS calculator's).
+	 */
+	static int fullDefence(BoltData.Monster monster, boolean awakened, int fullHitpoints, int hitpoints)
+	{
+		switch (monster.name)
+		{
+			case "Vardorvis":
+				int most = awakened ? 268 : monster.defenceLevel;
+				int least = awakened ? 181 : most == 180 ? 130 : 145;
+				int left = Math.min(hitpoints, fullHitpoints);
+				return (most * left + least * (fullHitpoints - left)) / fullHitpoints;
+			case "Duke Sucellus":
+				return awakened ? 316 : monster.defenceLevel;
+			case "The Leviathan":
+				return awakened ? 287 : monster.defenceLevel;
+			case "The Whisperer":
+				return awakened ? 300 : monster.defenceLevel;
+			default:
+				return monster.defenceLevel;
+		}
+	}
+
+	/**
 	 * The Defence the monster fought has now: the table's, lowered by the special attacks counted on it, in the order they
 	 * landed (none for a fight immune to drains, never below its floor, with the levels it wins back with time).
 	 */
-	private int defenceNow(NPC npc, BoltData.Monster monster)
+	private int defenceNow(NPC npc, BoltData.Monster monster, boolean awakened, int fullHitpoints)
 	{
-		int displayed = client.getVarpValue(VarPlayerID.HPBAR_HUD_NPC) == npc.getId()
-			? client.getVarbitValue(VarbitID.HPBAR_HUD_BASEHP) : 0;
-		boolean awakened = DefenceDrains.awakened(npc.getId(), monster.hitpoints, displayed);
-		return DefenceDrains.left(npc.getId(), monster.demon, awakened, DefenceDrains.full(monster.defenceLevel),
+		return DefenceDrains.left(npc.getId(), monster.demon, awakened,
+			DefenceDrains.full(fullDefence(monster, awakened, fullHitpoints, lastHealth)),
 			drains.of(npc.getIndex(), npc), drains.ticksSince(npc.getIndex(), npc, client.getTickCount())).defence;
 	}
 
@@ -1119,11 +1351,30 @@ public class BoltSwapReminderPlugin extends Plugin
 			|| DefenceDrains.resets(oldId, newId) || java.util.Arrays.stream(VORKATH_ASLEEP).anyMatch(id -> id == newId);
 	}
 
-	/** Whatever lowered a monster's Defence is gone with it: a monster seen again is a new one to the game's index. */
+	/**
+	 * Whatever lowered a monster's Defence is gone with it: a monster seen again is a new one to the game's index. But the
+	 * Corporeal Beast the player leaves alive keeps it for when they come back ({@link DefenceDrains#keptOutOfSight}).
+	 */
 	@Subscribe
 	public void onNpcDespawned(NpcDespawned event)
 	{
-		drains.forget(event.getNpc().getIndex(), event.getNpc());
+		NPC gone = event.getNpc();
+		if (DefenceDrains.keptOutOfSight(gone.getId()) && !gone.isDead() && gone.getHealthRatio() != 0)
+		{
+			drains.park(gone.getIndex(), gone, gone.getId(), client.getTickCount());
+		}
+		else
+		{
+			drains.forget(gone.getIndex(), gone);
+		}
+	}
+
+	/** A Corporeal Beast seen again within three minutes is the one the player left. */
+	@Subscribe
+	public void onNpcSpawned(NpcSpawned event)
+	{
+		NPC npc = event.getNpc();
+		drains.resume(npc.getIndex(), npc, npc.getId(), client.getTickCount(), DefenceDrains.KEPT_OUT_OF_SIGHT_TICKS);
 	}
 
 	@Subscribe

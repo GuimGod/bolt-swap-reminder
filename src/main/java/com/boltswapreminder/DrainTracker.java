@@ -39,7 +39,8 @@ final class DrainTracker
 
 	private static final class Entry
 	{
-		final Object npc;
+		/** The monster the drains were counted on; a Corporeal Beast seen again takes the place of the one that went. */
+		Object npc;
 		final List<Record> records = new ArrayList<>();
 		DefenceDrains drains = new DefenceDrains();
 		/** The game tick of the last special attack counted. */
@@ -60,7 +61,23 @@ final class DrainTracker
 		}
 	}
 
+	/** What was counted on a monster that went out of the scene and is kept for when it comes back ({@link #park}). */
+	private static final class Parked
+	{
+		final Entry entry;
+		final int npcId;
+		final int tick;
+
+		Parked(Entry entry, int npcId, int tick)
+		{
+			this.entry = entry;
+			this.npcId = npcId;
+			this.tick = tick;
+		}
+	}
+
 	private final Map<Integer, Entry> byIndex = new HashMap<>();
+	private final Map<Integer, Parked> parked = new HashMap<>();
 
 	private Entry entry(int index, Object npc)
 	{
@@ -119,8 +136,41 @@ final class DrainTracker
 		}
 	}
 
+	/**
+	 * Keeps what was counted on this monster, gone out of the scene alive on tick {@code tick}, for when the same one comes
+	 * back ({@link #resume}): the Corporeal Beast the player leaves to restore the special attack
+	 * ({@link DefenceDrains#keptOutOfSight}).
+	 */
+	void park(int index, Object npc, int npcId, int tick)
+	{
+		Entry e = byIndex.get(index);
+		if (e != null && e.npc == npc)
+		{
+			byIndex.remove(index);
+			parked.put(index, new Parked(e, npcId, tick));
+		}
+	}
+
+	/**
+	 * A monster come into the scene on tick {@code tick}: when one of the same kind went out at the same index no more than
+	 * {@code withinTicks} ticks before, what was counted on it is its own again, with the tick of the last special attack as
+	 * it was (the levels won back go on counting from it). True when something was.
+	 */
+	boolean resume(int index, Object npc, int npcId, int tick, int withinTicks)
+	{
+		Parked p = parked.remove(index);
+		if (p == null || p.npcId != npcId || tick - p.tick > withinTicks)
+		{
+			return false;
+		}
+		p.entry.npc = npc;
+		byIndex.put(index, p.entry);
+		return true;
+	}
+
 	void clear()
 	{
 		byIndex.clear();
+		parked.clear();
 	}
 }

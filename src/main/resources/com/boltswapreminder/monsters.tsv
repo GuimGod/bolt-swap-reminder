@@ -1,4 +1,4 @@
-# npc id	name	defence level	heavy ranged defence	hitpoints	flat armour	undead (u), demon (d)	slayer categories separated by ;
+# npc id	name	defence level	heavy ranged defence	hitpoints	flat armour	undead (u), demon (d), dragon (r)	slayer categories separated by ;	what it does to hits (BoltCalc.Rule)
 15165	A corpse	90	0	90	0		zombies
 3477	A Doubt	85	0	59	0		
 2	Aberrant spectre	90	15	90	0	u	aberrant spectres
@@ -24,7 +24,7 @@
 13675	Acidic Araxyte	50	25	58	0		araxytes;spiders
 9573	Acidic Bloodveld	2	-100	5	0		
 13824	Adala	10	0	60	0		
-8030	Adamant dragon	272	65	295	0		metal dragons
+8030	Adamant dragon	272	65	295	0	r	metal dragons
 1298	Afflicted	34	0	24	0		
 1297	Afflicted	36	0	26	0		
 1294	Afflicted	38	0	28	0		
@@ -45,27 +45,27 @@
 3292	Al Kharid warrior	4	12	19	0		
 15224	Albatross	60	10	135	0		
 1039	Albino bat	30	0	33	0		bats
-8619	Alchemical Hydra	100	45	1100	0		bosses;hydras
-8621	Alchemical Hydra	100	45	1100	0		bosses;hydras
-8620	Alchemical Hydra	100	45	1100	0		bosses;hydras
-8615	Alchemical Hydra	100	45	1100	0		bosses;hydras
+8619	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
+8621	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
+8620	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
+8615	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
 2623	Alexis	10	-21	60	0		
 3676	Alrik	1	0	1	0		
 7799	Ammonite Crab	1	0	100	0		crabs
 13685	Amoxliatl	80	200	520	-2		bosses;lesser nagua
 13686	Amoxliatl	60	200	400	-2		bosses;lesser nagua
 14520	Ancient Custodian	80	60	330	0		custodian stalker
-15760	Ancient feral vyre	88	0	81	0		
-16230	Ancient feral vyre	88	0	81	0		
-16231	Ancient feral vyre	88	0	81	0		
-16232	Ancient feral vyre	88	0	81	0		
+15760	Ancient feral vyre	88	0	81	0			IMMUNE
+16230	Ancient feral vyre	88	0	81	0			IMMUNE
+16231	Ancient feral vyre	88	0	81	0			IMMUNE
+16232	Ancient feral vyre	88	0	81	0			IMMUNE
 12336	Ancient Guardian (Desert Treasure II)	100	50	100	0		
 10654	Ancient Guardian	25	30	40	0		
 10666	Ancient Guardian	25	30	40	0		
 7307	Ancient Wizard	20	0	80	0		
 7309	Ancient Wizard	20	0	80	0		
 7308	Ancient Wizard	20	0	80	0		
-7795	Ancient Wyvern	150	90	300	0		fossil island wyverns
+7795	Ancient Wyvern	150	90	300	0	r	fossil island wyverns
 7797	Ancient Zygomite	80	30	150	0		mutated zygomites
 5563	Angry barbarian spirit	100	2	190	0		
 1060	Angry bear	38	0	200	0		
@@ -77,14 +77,14 @@
 15170	Angry tortugan	50	80	75	0		
 1061	Angry unicorn	38	0	200	0		
 4688	Angry unicorn	38	0	50	0		
-2455	Animated Adamant Armour	99	400	99	0		
-2453	Animated Black Armour	60	400	60	0		
-2450	Animated Bronze Armour	10	400	10	0		
-2451	Animated Iron Armour	20	400	20	0		
-2454	Animated Mithril Armour	80	400	80	0		
-2456	Animated Rune Armour	120	400	120	0		
+2455	Animated Adamant Armour	99	400	99	0			IMMUNE
+2453	Animated Black Armour	60	400	60	0			IMMUNE
+2450	Animated Bronze Armour	10	400	10	0			IMMUNE
+2451	Animated Iron Armour	20	400	20	0			IMMUNE
+2454	Animated Mithril Armour	80	400	80	0			IMMUNE
+2456	Animated Rune Armour	120	400	120	0			IMMUNE
 6470	Animated spade	40	10	40	0		
-2452	Animated Steel Armour	40	400	40	0		
+2452	Animated Steel Armour	40	400	40	0			IMMUNE
 6438	Animated steel armour (Tarn's Lair)	2	400	50	0		
 3285	Anja	1	-21	7	0		
 2514	Ankou	60	0	60	0	u	ankou
@@ -176,22 +176,22 @@
 11718	Baboon Thrall	12	0	2	0		
 11710	Baboon Thrower	12	900	30	0		
 11713	Baboon Thrower	20	900	35	0		
-7955	Baby black dragon	70	5	80	0		black dragons
-1871	Baby black dragon	70	5	80	0		black dragons
-241	Baby blue dragon	40	5	50	0		blue dragons
-242	Baby blue dragon	40	5	50	0		blue dragons
-243	Baby blue dragon	40	5	50	0		blue dragons
-14105	Baby blue dragon	40	5	50	0		blue dragons
-14106	Baby blue dragon	40	5	50	0		blue dragons
-5194	Baby green dragon	40	30	50	0		
-5872	Baby green dragon	40	30	50	0		
-5873	Baby green dragon	40	30	50	0		
+7955	Baby black dragon	70	5	80	0	r	black dragons
+1871	Baby black dragon	70	5	80	0	r	black dragons
+241	Baby blue dragon	40	5	50	0	r	blue dragons
+242	Baby blue dragon	40	5	50	0	r	blue dragons
+243	Baby blue dragon	40	5	50	0	r	blue dragons
+14105	Baby blue dragon	40	5	50	0	r	blue dragons
+14106	Baby blue dragon	40	5	50	0	r	blue dragons
+5194	Baby green dragon	40	30	50	0	r	
+5872	Baby green dragon	40	30	50	0	r	
+5873	Baby green dragon	40	30	50	0	r	
 1635	Baby impling	0	-10	10	0		
 1645	Baby impling	0	-10	10	0		
-137	Baby red dragon (Construction)	55	30	65	0		
-244	Baby red dragon	40	10	50	0		red dragons
-245	Baby red dragon	40	10	50	0		red dragons
-246	Baby red dragon	40	10	50	0		red dragons
+137	Baby red dragon (Construction)	55	30	65	0	r	
+244	Baby red dragon	40	10	50	0	r	red dragons
+245	Baby red dragon	40	10	50	0	r	red dragons
+246	Baby red dragon	40	10	50	0	r	red dragons
 762	Baby Roc	70	0	50	0		birds
 5854	Baby tanglefoot	40	0	40	0		
 5853	Baby tanglefoot	40	0	40	0		
@@ -276,8 +276,8 @@
 7243	Black demon	175	0	160	0	d	black demons
 7242	Black demon	162	0	170	0	d	black demons
 7874	Black demon	152	0	200	0	d	black demons
-252	Black dragon	200	10	190	0		black dragons
-7861	Black dragon	200	10	250	0		black dragons
+252	Black dragon	200	10	190	0	r	black dragons
+7861	Black dragon	200	10	250	0	r	black dragons
 15025	Black Eye Bethel	56	20	180	0		
 4742	Black golem	80	300	80	0		
 6051	Black Guard Berserker	60	60	50	0		dwarves
@@ -318,24 +318,24 @@
 11293	Blood Reaver	100	55	125	0	d	
 11294	Blood Reaver	100	55	150	0	d	
 8367	Blood spawn	0	0	7	0		
-15770	Blood-starved venator	120	-5	345	0		vampyres
+15770	Blood-starved venator	120	-5	345	0		vampyres	IMMUNE
 3138	Bloodveld	30	0	134	0	d	bloodveld
 484	Bloodveld	30	0	120	0	d	bloodveld
 1678	Bloodworm	35	0	45	0		
 15682	Bloody Jack	65	40	100	0		
 15166	Blue dagannoth	81	50	120	0		dagannoth
-265	Blue dragon	95	10	105	0		blue dragons
-266	Blue dragon	95	10	105	0		blue dragons
-267	Blue dragon	95	10	105	0		blue dragons
-268	Blue dragon	95	10	105	0		blue dragons
-269	Blue dragon	95	10	105	0		blue dragons
-14103	Blue dragon	95	15	105	0		blue dragons
-14104	Blue dragon	95	15	105	0		blue dragons
-5878	Blue dragon	95	15	105	0		blue dragons
-5879	Blue dragon	95	15	105	0		blue dragons
-5880	Blue dragon	95	15	105	0		blue dragons
-5881	Blue dragon	95	15	105	0		blue dragons
-5882	Blue dragon	95	15	105	0		blue dragons
+265	Blue dragon	95	10	105	0	r	blue dragons
+266	Blue dragon	95	10	105	0	r	blue dragons
+267	Blue dragon	95	10	105	0	r	blue dragons
+268	Blue dragon	95	10	105	0	r	blue dragons
+269	Blue dragon	95	10	105	0	r	blue dragons
+14103	Blue dragon	95	15	105	0	r	blue dragons
+14104	Blue dragon	95	15	105	0	r	blue dragons
+5878	Blue dragon	95	15	105	0	r	blue dragons
+5879	Blue dragon	95	15	105	0	r	blue dragons
+5880	Blue dragon	95	15	105	0	r	blue dragons
+5881	Blue dragon	95	15	105	0	r	blue dragons
+5882	Blue dragon	95	15	105	0	r	blue dragons
 13013	Blue Moon	60	500	500	-5		
 11066	Boar	3	0	8	0		
 11067	Boar	4	0	12	0		
@@ -343,7 +343,7 @@
 10691	Body Golem	45	10	60	2		
 10692	Body Golem	45	10	60	2		
 2613	Boris	10	-21	60	0		
-16640	Bork	300	5	1500	0		
+16640	Bork	300	5	1650	8		
 3939	Borrokar	40	0	50	0		
 1224	Bouncer	120	0	116	0	d	hellhounds
 3508	Bouncer (ghost)	145	0	120	0		
@@ -360,21 +360,21 @@
 4107	Breoca	3	-12	10	0		
 4501	Brine rat	40	0	50	0		brine rats;rats
 3685	Broddi	3	-12	1	0		
-7253	Bronze dragon	112	10	122	0		metal dragons
-270	Bronze dragon	112	10	122	0		metal dragons
+7253	Bronze dragon	112	10	122	0	r	metal dragons
+270	Bronze dragon	112	10	122	0	r	metal dragons
 6408	Broodoo victim	26	0	100	0		
 6412	Broodoo victim	26	0	100	0		
 6410	Broodoo victim	26	0	100	0		
 2652	Bruise Blamish Snail	27	50	15	0		
 2647	Bruise Blamish Snail	40	50	12	0		
-7275	Brutal black dragon	258	10	315	0		black dragons
-7273	Brutal blue dragon	198	10	245	0		blue dragons
-13795	Brutal blue dragon	198	10	245	0		blue dragons
-2918	Brutal green dragon	168	10	175	0		
-7274	Brutal red dragon	198	10	285	0		red dragons
+7275	Brutal black dragon	258	10	315	0	r	black dragons
+7273	Brutal blue dragon	198	10	245	0	r	blue dragons
+13795	Brutal blue dragon	198	10	245	0	r	blue dragons
+2918	Brutal green dragon	168	10	175	0	r	
+7274	Brutal red dragon	198	10	285	0	r	red dragons
 15627	Brutus	10	-7	60	0		cows
 15626	Brutus	10	-7	58	0		cows
-15625	Brutus	10	-7	58	0		
+15625	Brutus	10	-7	58	0		cows
 8195	Bryophyta	100	0	115	0		moss giants
 13004	Buffalo	1	-21	20	0		cows
 15194	Bull shark	20	40	81	0		
@@ -426,8 +426,8 @@
 1050	Cave horror	62	0	55	0		cave horrors
 1047	Cave horror	62	0	55	0		cave horrors
 1048	Cave horror	62	0	55	0		cave horrors
-492	Cave kraken	150	100	125	0		cave kraken
-493	Cave kraken	150	100	125	0		cave kraken
+492	Cave kraken	150	100	125	0		cave kraken	SEVENTH
+493	Cave kraken	150	100	125	0		cave kraken	SEVENTH
 7424	Cave lizard	35	5	20	0		
 480	Cave slime	35	0	25	0		cave slimes
 4111	Ceolburg	3	-12	10	0		
@@ -465,13 +465,13 @@
 419	Cockatrice	37	0	37	0		cockatrice
 420	Cockatrice (unused)	37	0	37	0		cockatrice
 4406	Colonel Radick	25	0	65	0		
-10402	Colossal Hydra	100	20	750	0		hydras
+10402	Colossal Hydra	100	20	750	0	r	hydras
 2205	Commander Zilyana	300	75	255	0		bosses
 2920	Confused barbarian	110	2	124	0		
 1068	Confusion beast	40	0	28	0		
 1067	Confusion beast	40	0	28	0		
 4694	Confusion beast	52	0	64	0		
-319	Corporeal Beast	310	100	2000	0		
+319	Corporeal Beast	310	100	2000	0			HALF
 16688	Corpse (Xarth)	100	80	62	0		
 16687	Corpse (Xarth)	100	80	62	0		
 8000	Corrupt Lizardman	38	0	50	0		lizardmen
@@ -568,9 +568,9 @@
 7270	Cyclops (Catacombs of Kourend)	35	0	100	0		hill giants
 2235	Cyclops (God Wars Dungeon)	48	0	110	0		hill giants
 2236	Cyclops (God Wars Dungeon)	48	0	110	0		hill giants
-2137	Cyclops	55	0	150	0		hill giants
-2463	Cyclops	26	0	75	0		hill giants
-2464	Cyclops	35	0	100	0		hill giants
+2137	Cyclops	55	0	150	0		hill giants	IMMUNE
+2463	Cyclops	26	0	75	0		hill giants	IMMUNE
+2464	Cyclops	35	0	100	0		hill giants	IMMUNE
 4130	Dad	50	200	120	0		trolls
 6330	Dad (Nightmare Zone)	50	200	240	0		trolls
 6391	Dad (Nightmare Zone)	50	200	120	0		trolls
@@ -594,7 +594,7 @@
 16643	Dagon'hai Elder	100	80	640	0		
 16647	Dagon'hai Monk	100	80	640	0		
 16645	Dagon'hai Monk	100	80	640	0		
-9561	Damien Leucurte	160	30	217	0		vampyres
+9561	Damien Leucurte	160	30	217	0		vampyres	IMMUNE
 1134	Damis (Nightmare Zone)	90	60	198	0		
 6346	Damis (Nightmare Zone)	90	60	90	0		
 1135	Damis (Nightmare Zone)	160	120	255	0		
@@ -633,7 +633,7 @@
 7144	Demonic gorilla	200	0	380	0	d	black demons;monkeys
 7147	Demonic gorilla	200	0	380	0	d	black demons;monkeys
 7806	Deranged archaeologist	280	300	200	0		bosses
-7513	Derwen	100	200	320	0		
+7513	Derwen	100	200	320	0			IMMUNE
 459	Desert Lizard	20	5	25	0		lizards
 461	Desert Lizard	20	5	25	0		lizards
 460	Desert Lizard	20	5	25	0		lizards
@@ -665,7 +665,7 @@
 7312	Double agent	100	0	160	0		
 1777	Double agent	24	0	80	0		
 1644	Dragon impling	0	-10	10	0		
-8612	Drake	120	0	225	2		drakes
+8612	Drake	120	0	225	2	r	drakes
 13680	Dreadborn Araxyte	100	100	350	0		araxytes;spiders
 16665	Dreadnoth the Jellied	125	80	2100	0	d	
 15164	Drink troll	9	0	25	0		trolls
@@ -681,8 +681,8 @@
 2865	Dungeon rat	10	0	12	0		rats
 2866	Dungeon rat	10	0	12	0		rats
 3607	Dungeon rat	10	0	12	0		rats
-7851	Dusk	100	0	450	-1		bosses;gargoyles
-7887	Dusk	150	0	450	0		bosses;gargoyles
+7851	Dusk	100	0	450	-1		bosses;gargoyles	IMMUNE
+7887	Dusk	150	0	450	0		bosses;gargoyles	IMMUNE
 7249	Dust devil	40	0	130	0		dust devils
 423	Dust devil	40	0	105	0		dust devils
 11238	Dust devil	40	0	105	0		dust devils
@@ -714,7 +714,7 @@
 14420	Earthen Nagua	40	150	160	-4		lesser nagua
 14421	Earthen Nagua	40	150	160	-4		lesser nagua
 1640	Eclectic impling	0	-10	10	0		
-13012	Eclipse Moon	60	500	500	4		
+13012	Eclipse Moon	60	500	500	6		
 2618	Eduard	10	-21	60	0		
 11728	Egg (Tombs of Amascut)	0	-100	35	0		
 11729	Egg (Tombs of Amascut)	0	-100	35	0		
@@ -728,7 +728,7 @@
 5296	Elf Archer	80	70	105	0		elves
 5293	Elf Warrior	80	50	105	0		elves
 5294	Elf Warrior	80	50	105	0		elves
-11753	Elidinis' Warden	100	70	140	0		
+11753	Elidinis' Warden	100	70	140	0			WARDENS
 11755	Elidinis' Warden	100	70	4500	0		
 11761	Elidinis' Warden	150	20	880	0		
 11763	Elidinis' Warden	150	20	880	0		
@@ -796,9 +796,9 @@
 1274	Experiment	30	0	100	0		
 1273	Experiment	50	0	40	0		
 16652	Ezekiel	200	320	3000	0		
-3456	Fareed	135	0	130	0		
-4115	Fareed (Nightmare Zone)	135	0	255	0		
-6348	Fareed (Nightmare Zone)	135	0	130	0		
+3456	Fareed	135	0	130	0			IMMUNE
+4115	Fareed (Nightmare Zone)	135	0	255	0			IMMUNE
+6348	Fareed (Nightmare Zone)	135	0	130	0			IMMUNE
 11919	Farmer	8	0	12	0		
 3243	Farmer	8	0	12	0		
 3244	Farmer	8	0	12	0		
@@ -823,7 +823,7 @@
 7252	Fire giant	120	-10	130	0		fire giants
 7251	Fire giant	65	0	150	0		fire giants
 2075	Fire giant	65	0	111	0		fire giants
-3448	Fire Warrior of Lesarkus	78	35	59	0		
+3448	Fire Warrior of Lesarkus	78	35	59	0			IMMUNE
 1556	Fire wizard	10	0	25	0		
 1286	Fiyr Shade	85	0	110	-3	u	shades
 1285	Fiyr Shade	85	0	110	-3	u	shades
@@ -853,7 +853,7 @@
 4776	Fortress Guard	15	15	22	0		
 4772	Fortress Guard	15	15	22	0		
 3901	Fox	20	30	30	0		
-8917	Fragment of Seren	102	480	1000	0		
+8917	Fragment of Seren	102	480	1000	0			SEREN
 3938	Freidir	40	0	50	0		
 12814	Fremennik warband archer	80	50	50	0		
 12816	Fremennik warband berserker	80	75	48	0		
@@ -868,15 +868,15 @@
 3600	Frogeel	90	0	90	-2		
 13789	Frost Crab	1	0	60	0		crabs
 13790	Frost Crab	1	0	60	0		crabs
-14922	Frost dragon	150	30	230	0		frost dragons
+14922	Frost dragon	150	30	230	0	r	frost dragons
 13728	Frost Nagua	40	200	120	-4		lesser nagua
 11283	Fumus	200	50	500	-2		
 4483	Gadderanks	70	10	20	0		
 2625	Galina	10	-21	60	0		
-8097	Galvek	188	86	1200	0		
-8098	Galvek	188	86	1200	0		
-8094	Galvek	188	86	1200	0		
-8096	Galvek	188	86	1200	0		
+8097	Galvek	188	86	1200	0	r	
+8098	Galvek	188	86	1200	0	r	
+8094	Galvek	188	86	1200	0	r	
+8096	Galvek	188	86	1200	0	r	
 6900	Gang boss	70	0	80	0		
 6902	Gang boss	70	0	80	0		
 6896	Gangster	50	0	40	0		
@@ -965,7 +965,7 @@
 6297	Glod (Nightmare Zone)	110	100	255	0		
 6358	Glod (Nightmare Zone)	110	100	160	0		
 7101	Glough	248	0	575	0		
-7568	Glowing crystal	100	0	120	0		
+7568	Glowing crystal	100	0	120	0			IMMUNE
 6097	Gnome Archer	1	-30	10	0		
 6078	Gnome child	1	-42	2	0		
 6079	Gnome child	1	-42	2	0		
@@ -1012,9 +1012,9 @@
 1834	Gorak	131	0	112	-2		
 1637	Gourmet impling	0	-10	10	0		
 5372	Grave scorpion	14	0	7	0		scorpions
-7551	Great Olm	150	50	800	0		
-7552	Great Olm	175	200	600	0		
-7550	Great Olm	175	200	600	0		
+7551	Great Olm	150	50	800	0	r	
+7552	Great Olm	175	200	600	0	r		THIRD
+7550	Great Olm	175	200	600	0	r		THIRD
 15200	Great white shark	70	40	243	0		
 7410	Greater abyssal demon	240	50	400	0	d	abyssal demons
 12387	Greater demon (The Scar)	81	0	87	0	d	greater demons
@@ -1027,8 +1027,8 @@
 11240	Greater Nechryael	85	50	205	0	d	nechryael
 12108	Greater Skeleton Hellhound (Calvar'ion)	110	184	30	0	u	hellhounds;skeletons
 6614	Greater Skeleton Hellhound (Vet'ion)	180	275	30	0	u	hellhounds;skeletons
-260	Green dragon	68	10	75	0		green dragons
-7868	Green dragon	68	10	100	0		green dragons
+260	Green dragon	68	10	75	0	r	green dragons
+7868	Green dragon	68	10	100	0	r	green dragons
 4744	Grey golem	80	300	80	0		
 13029	Grimy Lizard	10	35	75	-2		lizards
 4919	Grip	18	0	25	0		
@@ -1141,8 +1141,8 @@
 11915	Guard	14	25	22	0		
 11916	Guard	14	25	22	0		
 11917	Guard	14	25	22	0		
-7569	Guardian (Chambers of Xeric)	100	0	250	0		
-10400	Guardian Drake	200	0	590	3		drakes
+7569	Guardian (Chambers of Xeric)	100	0	250	0			IMMUNE
+10400	Guardian Drake	200	0	590	3	r	drakes
 3446	Guardian of Armadyl	37	51	40	0		
 3445	Guardian of Armadyl	37	51	50	0		
 299	Gunthor the brave	25	11	35	0		
@@ -1211,10 +1211,10 @@
 9467	Husk (Phosani's Nightmare)	20	80	20	0		
 9454	Husk	20	80	20	0		
 9455	Husk	20	80	20	0		
-8609	Hydra	100	0	300	0		hydras
+8609	Hydra	100	0	300	0	r	hydras
 4110	Hygd	3	-12	10	0		
 15553	I DSCIM YOU	25	10	1500	0		
-7584	Ice demon	160	140	140	0	d	
+7584	Ice demon	160	140	140	0	d		THIRD
 14151	Ice elemental (Royal Titans)	30	0	40	0		
 2085	Ice giant	40	0	70	0		ice giants
 2086	Ice giant	40	0	70	0		ice giants
@@ -1256,7 +1256,7 @@
 854	Icelord	40	0	60	0		ice warriors
 853	Icelord	40	0	60	0		ice warriors
 852	Icelord	40	0	60	0		ice warriors
-16650	Imp (Dagon'hai Trio)	0	0	44	0	d	
+16650	Imp (Dagon'hai Trio)	50	0	44	0	d	
 3355	Imp Champion	5	0	40	0		
 3134	Imp	6	-42	10	0	d	
 5007	Imp	1	-42	8	0	d	
@@ -1272,8 +1272,8 @@
 3429	Iorwerth Warrior	80	50	105	0		elves
 9502	Iorwerth Warrior	80	50	105	0		elves
 2622	Irina	10	-21	60	0		
-7254	Iron dragon	185	10	195	0		metal dragons
-272	Iron dragon	165	10	165	0		metal dragons
+7254	Iron dragon	185	10	195	0	r	metal dragons
+272	Iron dragon	165	10	165	0	r	metal dragons
 3965	Irvig Senay	81	29	125	0		
 7964	Ithoi the Navigator	30	0	55	0		
 4185	Jackal	15	0	27	0		dogs
@@ -1299,7 +1299,7 @@
 7700	JalTok-Jad	480	0	350	0		tzhaar
 12817	Javelin Colossus	190	30	220	0		
 3282	Jeff	1	-10	7	0		
-16666	Jelly (Dreadnoth)	100	-50	61	0		
+16666	Jelly (Dreadnoth)	100	-50	61	0	d	
 441	Jelly	120	0	75	0		jellies
 11245	Jelly	120	0	75	0		jellies
 442	Jelly	120	0	75	0		jellies
@@ -1333,7 +1333,7 @@
 3020	Jungle spider	35	20	50	-2		spiders
 5243	Jungle spider (Ape Atoll)	10	0	35	-2		spiders
 232	Jungle Wolf	52	0	69	0		wolves
-5977	Justiciar Zachariah	100	200	320	0		
+5977	Justiciar Zachariah	100	200	320	0			IMMUNE
 14702	Juvenile custodian stalker	45	30	135	0		custodian stalker
 3129	K'ril Tsutsaroth	270	80	255	0	d	bosses;greater demons
 960	Kalphite Guardian	110	50	170	0		kalphite
@@ -1376,8 +1376,8 @@
 6390	Khazard warlord (Nightmare Zone)	80	0	170	0		
 469	Killerwatt	40	-10	51	0		killerwatts
 470	Killerwatt	40	-10	51	0		killerwatts
-239	King Black Dragon	240	40	240	0		black dragons;bosses
-7405	King kurask	250	0	270	0		kurask
+239	King Black Dragon	240	40	240	0	r	black dragons;bosses
+7405	King kurask	250	0	270	0		kurask	IMMUNE
 6328	King Roald (Nightmare Zone)	30	0	150	0		
 6389	King Roald (Nightmare Zone)	30	0	75	0		
 4163	King Roald	30	0	75	0		
@@ -1411,19 +1411,19 @@
 3899	Koschei the deathless	60	60	70	0		
 3900	Koschei the deathless	255	0	255	0		
 928	Kraka	50	200	120	0		trolls
-494	Kraken	1	300	255	0		bosses;cave kraken
-496	Kraken	1	300	255	0		bosses;cave kraken
+494	Kraken	1	300	255	0		bosses;cave kraken	SEVENTH
+496	Kraken	1	300	255	0		bosses;cave kraken	SEVENTH
 3162	Kree'arra	260	200	255	0		aviansie;bosses
 9560	Kroy	80	50	209	0		vampyres
 6805	Kruk	150	100	210	0		
 2627	Ksenia	10	-21	60	0		
-411	Kurask	105	0	97	0		kurask
-410	Kurask	105	0	97	0		kurask
+411	Kurask	105	0	97	0		kurask	IMMUNE
+410	Kurask	105	0	97	0		kurask	IMMUNE
 3940	Lanzig	40	0	50	0		
 14510	Large chicken	10	0	30	0		birds
 6272	Large mosquito	45	0	3	0		
-6593	Lava dragon	220	20	230	0		lava dragons
-15500	Lava Strykewyrm	50	120	150	0		wyrms
+6593	Lava dragon	220	20	230	0	r	lava dragons
+15500	Lava Strykewyrm	50	120	150	0	r	wyrms
 3233	Leech	35	0	45	0		
 3943	Lensa	40	0	50	0		
 3360	Leon d'Cour	123	0	123	0		
@@ -1456,9 +1456,9 @@
 800	Locust rider	90	0	90	-2		scabarites
 796	Locust rider	50	66	90	-2		scabarites
 801	Locust rider	50	66	90	-2		scabarites
-7792	Long-tailed Wyvern	90	70	200	0		fossil island wyverns
+7792	Long-tailed Wyvern	90	70	200	0	r	fossil island wyverns
 2921	Lost barbarian	110	0	124	0		
-16204	Lowerniel Drakan	100	150	3000	0		
+16204	Lowerniel Drakan	100	150	3000	0			IMMUNE
 3443	Lucien	10	4	17	0		
 14363	Lucius	70	60	180	0		
 7233	Lucky impling	0	-10	10	0		
@@ -1472,7 +1472,7 @@
 7269	Magic axe	29	10	44	0		magic axes
 2844	Magic axe	29	10	44	0		magic axes
 13663	Magic Mark	30	10	3500	0		
-15504	Magma strykewyrm	110	120	340	0		wyrms
+15504	Magma strykewyrm	110	120	340	0	r	wyrms
 1642	Magpie impling	0	-10	10	0		
 7396	Malevolent Mage	135	0	175	0		infernal mages
 6604	Mammoth	50	0	130	0		mammoths
@@ -1531,7 +1531,7 @@
 2482	Minotaur	15	0	13	0		minotaurs
 13671	Mirrorback Araxyte	50	25	58	0		araxytes;spiders
 15679	Mister U.	65	40	100	0		
-2919	Mithril dragon	268	20	254	0		metal dragons
+2919	Mithril dragon	268	20	254	0	r	metal dragons
 2592	Mogre	48	0	48	0		mogres;ogres
 15230	Mogre (sea)	40	0	59	0		mogres;ogres
 16667	Moia	195	140	1900	0		
@@ -1765,7 +1765,7 @@
 5772	Penance Healer	34	0	60	0		
 5773	Penance Healer	36	0	67	0		
 5774	Penance Healer	38	0	76	0		
-5775	Penance Queen	132	0	250	0		
+5775	Penance Queen	132	0	250	0			IMMUNE
 1668	Penance Ranger	21	0	20	0		
 5758	Penance Ranger	29	0	28	0		
 5759	Penance Ranger	33	0	29	0		
@@ -1836,7 +1836,7 @@
 5373	Poison spider	28	14	25	0		spiders
 3023	Poison spider	52	14	64	0		spiders
 4758	Poltenip	14	20	22	0		
-7515	Porazdir	100	200	320	0	d	black demons
+7515	Porazdir	100	200	320	0	d	black demons	IMMUNE
 13968	Porcupine	2	0	5	0		
 1740	Portal (Pest Control)	120	100	250	-2		
 1744	Portal (Pest Control)	120	100	250	-2		
@@ -1884,8 +1884,8 @@
 1261	Ram	1	-21	8	0		
 3966	Ranalph Devere	66	38	130	0		
 13664	Ranging Ro	100	100	3500	0		
-8242	Ranis Drakan	120	60	400	0		vampyres
-8248	Ranis Drakan	120	60	400	0		vampyres
+8242	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
+8248	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
 3681	Rannveig	3	-12	1	0		
 2854	Rat	1	-42	2	0		rats
 2492	Rat	1	-42	2	0		rats
@@ -1903,7 +1903,7 @@
 7036	Reanimated demon	71	0	35	0	d	lesser demons
 7287	Reanimated demon spawn	71	0	85	0	d	
 7025	Reanimated dog	54	0	35	0		dogs
-7039	Reanimated dragon	68	20	35	0		
+7039	Reanimated dragon	68	20	35	0	r	
 7029	Reanimated elf	80	50	35	0		elves
 7027	Reanimated giant	26	0	35	0		hill giants
 7018	Reanimated goblin	1	-15	5	0		goblins
@@ -1918,17 +1918,17 @@
 7030	Reanimated troll	40	200	35	0		trolls
 7035	Reanimated TzHaar	120	0	35	0		tzhaar
 7024	Reanimated unicorn	13	0	15	0		
-14511	Red dragon (Scrambled!)	90	15	100	0		
-247	Red dragon	130	10	140	0		red dragons
-248	Red dragon	130	10	140	0		red dragons
-249	Red dragon	130	10	140	0		red dragons
-250	Red dragon	130	10	140	0		red dragons
-251	Red dragon	130	10	140	0		red dragons
+14511	Red dragon (Scrambled!)	90	15	100	0	r	
+247	Red dragon	130	10	140	0	r	red dragons
+248	Red dragon	130	10	140	0	r	red dragons
+249	Red dragon	130	10	140	0	r	red dragons
+250	Red dragon	130	10	140	0	r	red dragons
+251	Red dragon	130	10	140	0	r	red dragons
 11272	Redeyes	70	20	160	0		goblins;skeletons
 15499	Reef snake	100	0	160	0		
 3517	Renegade knight	28	0	48	0		
 7403	Repugnant spectre	220	115	380	0	u	aberrant spectres
-5914	Respiratory system	80	0	50	0	d	abyssal demons;bosses
+5914	Respiratory system	80	0	50	0	d	abyssal demons;bosses	LEAST_HALF
 7934	Revenant cyclops	49	95	110	0	u	ghosts;revenants
 7938	Revenant dark beast	80	118	140	0	u	ghosts;revenants
 7936	Revenant demon	80	90	80	0	u	ghosts;revenants
@@ -1970,8 +1970,8 @@
 3663	Rooster	1	-42	5	0		birds
 1175	Rooster	1	-42	7	0		birds
 4634	Rowdy slave	7	0	16	0		
-8031	Rune dragon	276	50	330	0		metal dragons
-8027	Rune dragon (Construction)	276	50	330	0		
+8031	Rune dragon	276	50	330	0	r	metal dragons
+8027	Rune dragon (Construction)	276	50	330	0	r	
 6600	Runite Golem	165	0	120	4		
 13673	Ruptura Araxyte	50	25	58	0		araxytes;spiders
 3281	Rusty	1	-15	7	0		
@@ -2046,8 +2046,8 @@
 11485	Shadow Rift	10	0	20	0		
 3016	Shadow spider	44	15	55	0		spiders
 2853	Shadow warrior	36	38	67	0		shadow warriors
-10399	Shadow Wyrm	125	20	290	2		wyrms
-10398	Shadow Wyrm	125	20	290	2		wyrms
+10399	Shadow Wyrm	125	20	290	2	r	wyrms
+10398	Shadow Wyrm	125	20	290	2	r	wyrms
 8709	Shaeded Beast	50	50	210	0		
 4643	Shantay Guard	16	15	32	0		
 14860	Shellbane gryphon	120	60	400	0		bosses;gryphons
@@ -2077,10 +2077,10 @@
 4346	Sir Tristram	99	0	105	0		
 3615	Skeletal miner	38	4	39	0		skeletons
 7604	Skeletal Mystic	187	75	160	0	u	skeletons
-468	Skeletal Wyvern	120	140	200	0		skeletal wyverns
-465	Skeletal Wyvern	120	140	200	0		skeletal wyverns
-466	Skeletal Wyvern	120	140	200	0		skeletal wyverns
-467	Skeletal Wyvern	120	140	200	0		skeletal wyverns
+468	Skeletal Wyvern	120	140	200	0	r	skeletal wyverns
+465	Skeletal Wyvern	120	140	200	0	r	skeletal wyverns
+466	Skeletal Wyvern	120	140	200	0	r	skeletal wyverns
+467	Skeletal Wyvern	120	140	200	0	r	skeletal wyverns
 5237	Skeleton (Ape Atoll)	110	0	77	0	u	skeletons
 1688	Skeleton (Barrows)	72	5	51	0	u	skeletons
 1687	Skeleton (Barrows)	72	5	51	0	u	skeletons
@@ -2164,18 +2164,18 @@
 82	Skeleton	36	4	59	0	u	skeletons
 83	Skeleton	36	4	59	0	u	skeletons
 11268	Skoblin	10	20	30	0		goblins;skeletons
-872	Skogre	35	0	71	0	u	ogres;skeletons
-878	Skogre	35	0	71	0	u	ogres;zombies
-879	Skogre	35	0	71	0	u	ogres;skeletons
+872	Skogre	35	0	71	0	u	ogres;skeletons	QUARTER
+878	Skogre	35	0	71	0	u	ogres;zombies	QUARTER
+879	Skogre	35	0	71	0	u	ogres;skeletons	QUARTER
 7286	Skotizo	200	130	450	0	d	black demons;greater demons
 774	Skraeling (Etceteria)	3	-12	1	0		
 773	Skraeling (Etceteria)	3	-12	1	0		
 3684	Skraeling (Miscellania)	3	-12	1	0		
 3686	Skraeling (Miscellania)	3	-12	1	0		
-1362	Slagilith	75	50	60	0		
+1362	Slagilith	75	50	60	0			THIRD
 6324	Slagilith (Nightmare Zone)	75	50	150	0		
 6385	Slagilith (Nightmare Zone)	75	50	60	0		
-882	Slash Bash	60	0	100	0	u	zombies
+882	Slash Bash	60	0	100	0	u	zombies	QUARTER
 9446	Sleepwalker (monster)	0	-100	10	0		
 9447	Sleepwalker (monster)	0	-100	10	0		
 9448	Sleepwalker (monster)	0	-100	10	0		
@@ -2241,7 +2241,7 @@
 2478	Spider	21	53	22	0		spiders
 4561	Spider	1	-53	2	0		spiders
 3602	Spidine	36	0	35	0		
-10397	Spiked Turoth	154	0	195	0		turoth
+10397	Spiked Turoth	154	0	195	0		turoth	IMMUNE
 11998	Spindel	225	103	515	0		bosses;spiders
 12001	Spindel's Spiderling	1	0	5	0		
 15208	Spined kraken	75	60	177	0		
@@ -2268,7 +2268,7 @@
 3159	Spiritual warrior	100	0	100	0		spiritual creatures
 11290	Spiritual warrior	100	250	100	0		spiritual creatures
 11725	Spitting Scarab	80	125	40	0		
-7794	Spitting Wyvern	90	120	200	0		fossil island wyverns
+7794	Spitting Wyvern	90	120	200	0	r	fossil island wyverns
 1689	Splatter	33	0	13	0		
 1690	Splatter	53	0	23	0		
 1691	Splatter	73	0	33	0		
@@ -2277,9 +2277,9 @@
 1845	Stag	13	0	19	0		
 2206	Starlight	120	13	160	0		
 139	Steel dragon (Construction)	215	65	210	0		
-274	Steel dragon	215	10	210	0		metal dragons
-275	Steel dragon	215	10	210	0		metal dragons
-7255	Steel dragon	235	10	250	0		metal dragons
+274	Steel dragon	215	10	210	0	r	metal dragons
+275	Steel dragon	215	10	210	0	r	metal dragons
+7255	Steel dragon	235	10	250	0	r	metal dragons
 926	Stick	60	200	135	0		trolls
 15218	Stingray	25	20	106	0		
 8066	Stone Guardian	138	0	62	0		
@@ -2321,18 +2321,18 @@
 5617	Swamp snake	90	0	130	0		
 5615	Swamp snake	70	0	120	0		
 3603	Swordchick	45	0	35	0		
-7793	Taloned Wyvern	90	120	200	0		fossil island wyverns
-5848	Tanglefoot	91	0	102	0		
-6291	Tanglefoot (Nightmare Zone)	91	0	204	0		
-6353	Tanglefoot (Nightmare Zone)	91	0	102	0		
+7793	Taloned Wyvern	90	120	200	0	r	fossil island wyverns
+5848	Tanglefoot	91	0	102	0			IMMUNE
+6291	Tanglefoot (Nightmare Zone)	91	0	204	0			IMMUNE
+6353	Tanglefoot (Nightmare Zone)	91	0	102	0			IMMUNE
 7804	Tar Monster	70	0	200	0		
 4764	Target	1	0	1	0		
 4763	Target	1	0	1	0		
 4757	Tarik (Nardah)	14	20	22	0		
 6476	Tarn	40	50	80	0	u	
 6477	Tarn	40	50	80	0		
-7543	Tekton	205	0	300	0		
-7540	Tekton	205	0	300	0		
+7543	Tekton	205	0	300	0			IMMUNE
+7540	Tekton	205	0	300	0			IMMUNE
 7620	Temple Guardian	20	0	45	0		dogs
 8703	Temple Spider	10	20	70	0		spiders
 5912	Tentacle (Abyssal Sire)	1	0	255	0	d	
@@ -2349,11 +2349,11 @@
 6120	The Everlasting (Nightmare Zone)	120	0	255	0		
 6351	The Everlasting (Nightmare Zone)	120	0	230	0		
 12328	The Forsaken Assassin	140	50	200	0		
-14017	The Hueycoatl	125	350	250	0		
-14009	The Hueycoatl	125	350	2500	0		
-14011	The Hueycoatl	125	350	2500	0		
-14014	The Hueycoatl	125	350	300	0		
-14015	The Hueycoatl	125	350	300	0		
+14017	The Hueycoatl	125	350	250	0	r	
+14009	The Hueycoatl	125	350	2500	0	r	
+14011	The Hueycoatl	125	350	2500	0	r	
+14014	The Hueycoatl	125	350	300	0	r		LIMIT_4
+14015	The Hueycoatl	125	350	300	0	r	
 3476	The Illusive	105	0	144	0		
 3473	The Inadequacy	240	0	180	0		
 6119	The Inadequacy (Nightmare Zone)	240	0	255	0		
@@ -2374,7 +2374,7 @@
 9425	The Nightmare	150	600	2400	0		
 15168	The rocks	135	0	130	0		trolls
 4708	The Shaikahan	25	10000	100	0		
-16641	The Smorks	220	80	600	2		
+16641	The Smorks	220	80	650	2		
 3475	The Untouchable	434	0	90	0		
 6121	The Untouchable (Nightmare Zone)	434	0	180	0		
 6352	The Untouchable (Nightmare Zone)	434	0	90	0		
@@ -2466,14 +2466,14 @@
 4120	Troll general	40	200	140	0		trolls
 4123	Troll spectator	25	200	90	0		trolls
 3130	Tstanon Karlak	125	0	142	0	d	greater demons
-11756	Tumeken's Warden	100	70	140	0		
+11756	Tumeken's Warden	100	70	140	0			WARDENS
 11758	Tumeken's Warden	100	70	4500	0		
 11762	Tumeken's Warden	150	20	880	0		
 11764	Tumeken's Warden	150	20	880	0		
-430	Turoth	83	0	76	0		turoth
-429	Turoth	84	0	77	0		turoth
-427	Turoth	88	0	81	0		turoth
-428	Turoth	86	0	79	0		turoth
+430	Turoth	83	0	76	0		turoth	IMMUNE
+429	Turoth	84	0	77	0		turoth	IMMUNE
+427	Turoth	88	0	81	0		turoth	IMMUNE
+428	Turoth	86	0	79	0		turoth	IMMUNE
 4131	Twig	25	200	90	0		trolls
 4133	Twig	25	200	90	0		trolls
 7272	Twisted Banshee	50	15	100	0	u	banshees
@@ -2495,7 +2495,7 @@
 4652	Ugthanki	35	0	45	0		
 4500	Ulfric	82	0	60	0	u	skeletons
 11284	Umbra	200	25	500	-2		
-16670	Undead binder	225	20	95	0	u	
+16670	Undead binder	225	20	95	0		
 2993	Undead chicken	1	-42	3	0	u	birds;zombies
 2992	Undead cow	1	-21	8	0	u	cows;zombies
 2145	Undead Druid	60	40	140	0	u	undead druids;zombies
@@ -2528,47 +2528,47 @@
 4436	Vampyre Juvenile	30	0	60	0		vampyres
 9731	Vampyre Juvenile	30	0	60	0		vampyres
 3692	Vampyre Juvenile	30	0	60	0		vampyres
-9614	Vampyre Juvinate	65	0	150	0		vampyres
-5636	Vampyre Juvinate	65	0	150	0		vampyres
-4443	Vampyre Juvinate	30	0	60	0		vampyres
-4427	Vampyre Juvinate	30	0	85	0		vampyres
-9727	Vampyre Juvinate	30	0	85	0		vampyres
-3694	Vampyre Juvinate	30	0	85	0		vampyres
-5634	Vampyre Juvinate	45	0	50	0		vampyres
-4442	Vampyre Juvinate	35	0	110	0		vampyres
-5635	Vampyre Juvinate	55	0	100	0		vampyres
+9614	Vampyre Juvinate	65	0	150	0		vampyres	VAMPYRE
+5636	Vampyre Juvinate	65	0	150	0		vampyres	VAMPYRE
+4443	Vampyre Juvinate	30	0	60	0		vampyres	VAMPYRE
+4427	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+9727	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+3694	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+5634	Vampyre Juvinate	45	0	50	0		vampyres	VAMPYRE
+4442	Vampyre Juvinate	35	0	110	0		vampyres	VAMPYRE
+5635	Vampyre Juvinate	55	0	100	0		vampyres	VAMPYRE
 15212	Vampyre kraken	115	60	311	0		
 16344	Vampyre Snail	300	50	500	0		
 7529	Vanguard	160	50	180	0		
 7527	Vanguard	160	400	180	0		
 7528	Vanguard	160	300	180	0		
-9567	Vanstrom Klause	180	34	750	0		vampyres
-3734	Vanstrom Klause	150	0	155	0		
+9567	Vanstrom Klause	180	34	750	0		vampyres	IMMUNE
+3734	Vanstrom Klause	150	0	155	0			IMMUNE
 12223	Vardorvis	215	580	700	0		bosses
 12224	Vardorvis	180	560	500	0		bosses
 7566	Vasa Nistirio	175	30	300	0		
 15576	Veiled kraken	115	0	225	15		
-16213	Venator (The Blood Moon Rises)	100	0	160	0		
-16214	Venator (The Blood Moon Rises)	100	0	160	0		
-16215	Venator (The Blood Moon Rises)	100	0	160	0		
-16216	Venator (The Blood Moon Rises)	100	0	160	0		
-16217	Venator (The Blood Moon Rises)	100	0	160	0		
-15765	Venator	120	100	345	0		vampyres;venators
-15766	Venator	120	100	345	0		vampyres;venators
-15767	Venator	120	100	345	0		vampyres;venators
-15768	Venator	120	100	345	0		vampyres;venators
-15769	Venator	120	100	345	0		vampyres;venators
+16213	Venator (The Blood Moon Rises)	100	0	160	0			IMMUNE
+16214	Venator (The Blood Moon Rises)	100	0	160	0			IMMUNE
+16215	Venator (The Blood Moon Rises)	100	0	160	0			IMMUNE
+16216	Venator (The Blood Moon Rises)	100	0	160	0			IMMUNE
+16217	Venator (The Blood Moon Rises)	100	0	160	0			IMMUNE
+15765	Venator	120	100	345	0		vampyres;venators	IMMUNE
+15766	Venator	120	100	345	0		vampyres;venators	IMMUNE
+15767	Venator	120	100	345	0		vampyres;venators	IMMUNE
+15768	Venator	120	100	345	0		vampyres;venators	IMMUNE
+15769	Venator	120	100	345	0		vampyres;venators	IMMUNE
 6610	Venenatis	321	150	850	0		bosses;spiders
 12000	Venenatis' Spiderling (monster)	1	0	5	0		
 2630	Vera	10	-21	60	0		
 1677	Verac the Defiled	100	225	100	0		bosses
-10830	Verzik Vitur	10	10	1200	0		
+10830	Verzik Vitur	10	10	1200	0			LIMIT_3
 10833	Verzik Vitur	120	180	1600	0		
 10835	Verzik Vitur	120	100	2400	0		
-10847	Verzik Vitur	20	20	2000	0		
+10847	Verzik Vitur	20	20	2000	0			LIMIT_3
 10850	Verzik Vitur	200	250	3500	0		
 10852	Verzik Vitur	150	230	3500	0		
-8369	Verzik Vitur	20	20	2000	0		
+8369	Verzik Vitur	20	20	2000	0			LIMIT_3
 8372	Verzik Vitur	200	250	3500	0		
 8374	Verzik Vitur	150	230	3500	0		
 7538	Vespine soldier	40	0	100	0		
@@ -2589,23 +2589,23 @@
 16679	Void Siphon	175	0	44	0		
 16681	Void Vine	0	0	44	0		
 11716	Volatile Baboon	20	-50	8	0		
-8058	Vorkath	164	80	460	0	u	blue dragons;bosses;zombies
-8059	Vorkath	214	26	750	0	u	blue dragons;bosses;zombies
+8058	Vorkath	164	80	460	0	ur	blue dragons;bosses;zombies
+8059	Vorkath	214	26	750	0	ur	blue dragons;bosses;zombies
 1268	Vulture	10	0	10	0		birds
 1267	Vulture	10	0	10	0		birds
-9756	Vyrewatch Sentinel	180	100	150	0		vampyres
-9757	Vyrewatch Sentinel	180	100	150	0		vampyres
-9760	Vyrewatch Sentinel	180	100	150	0		vampyres
-9762	Vyrewatch Sentinel	180	100	150	0		vampyres
-9763	Vyrewatch Sentinel	180	100	150	0		vampyres
-9759	Vyrewatch Sentinel	180	100	150	0		vampyres
-9758	Vyrewatch Sentinel	180	100	150	0		vampyres
-9761	Vyrewatch Sentinel	180	100	150	0		vampyres
-3709	Vyrewatch	85	0	90	0		vampyres
-3710	Vyrewatch	85	0	90	0		vampyres
-3711	Vyrewatch	85	0	105	0		vampyres
-3712	Vyrewatch	85	0	110	0		vampyres
-8252	Vyrewatch	75	0	75	0		vampyres
+9756	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9757	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9760	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9762	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9763	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9759	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9758	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+9761	Vyrewatch Sentinel	180	100	150	0		vampyres	IMMUNE
+3709	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3710	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3711	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3712	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+8252	Vyrewatch	75	0	75	0		vampyres	IMMUNE
 476	Wall beast	16	0	105	0		wall beasts
 475	Wall beast	16	0	105	0		wall beasts
 5938	Wallasalki	80	-10	120	0		
@@ -2706,19 +2706,19 @@
 11054	Woman	1	-21	7	0		
 3015	Woman	1	-21	7	0		
 820	Wormbrain	1	0	5	0		goblins
-16212	Wyrd	180	150	1100	0		
-8611	Wyrm	80	10	120	1		wyrms
-8610	Wyrm	80	10	120	1		wyrms
-13032	Wyrmling	40	20	65	0		wyrms
-16296	Wyrmling	40	20	65	0		wyrms
-13031	Wyrmling	40	20	65	0		wyrms
-16297	Wyrmling	40	20	65	0		wyrms
+16212	Wyrd	180	150	1100	0			IMMUNE
+8611	Wyrm	80	10	120	1	r	wyrms
+8610	Wyrm	80	10	120	1	r	wyrms
+13032	Wyrmling	40	20	65	0	r	wyrms
+16296	Wyrmling	40	20	65	0	r	wyrms
+13031	Wyrmling	40	20	65	0	r	wyrms
+16297	Wyrmling	40	20	65	0	r	wyrms
 10954	Xamphur	100	30	450	0		
 10953	Xamphur	100	30	450	0		
 10768	Xarpus	100	100	3400	0		
 10772	Xarpus	200	160	6000	0		
 8340	Xarpus	250	160	5000	0		
-16684	Xarth	170	155	2600	0	d	
+16684	Xarth	170	155	2450	0	d	
 2628	Yadviga	10	-21	60	0		
 5816	Yak	1	0	50	0		
 14176	Yama	225	333	2500	0	d	
@@ -2747,7 +2747,7 @@
 15561	Zemouregal Summon	100	0	35	0		
 15559	Zemouregal Summon	10	0	35	-3		
 15560	Zemouregal Summon	100	0	35	0		
-866	Zogre	35	0	71	0	u	ogres;zombies
+866	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
 2631	Zoja	10	-21	60	0		
 64	Zombie (Entrana Dungeon)	21	10	30	0	u	zombies
 65	Zombie (Entrana Dungeon)	21	10	30	0	u	zombies
@@ -2876,9 +2876,9 @@
 3359	Zombies Champion	42	0	60	0		
 8062	Zombified Spawn	4	3	8	0	u	
 8063	Zombified Spawn	6	3	38	0	u	
-2043	Zulrah	300	300	500	0		bosses
-2042	Zulrah	300	50	500	0		bosses
-2044	Zulrah	300	0	500	0		bosses
+2043	Zulrah	300	300	500	0		bosses	ZULRAH
+2042	Zulrah	300	50	500	0		bosses	ZULRAH
+2044	Zulrah	300	0	500	0		bosses	ZULRAH
 537	Zygomite	65	20	65	0		mutated zygomites
 1024	Zygomite	75	20	75	0		mutated zygomites
 100001	Yama	247	666	2875	0	d	
@@ -2901,19 +2901,19 @@
 102	Rock Crab	1	0	50	0		crabs
 103	Rock Crab	1	0	50	0		crabs
 105	Hellhound	102	0	116	0	d	hellhounds
-253	Black dragon	200	10	190	0		black dragons
-254	Black dragon	200	10	190	0		black dragons
-255	Black dragon	200	10	190	0		black dragons
-256	Black dragon	200	10	190	0		black dragons
-257	Black dragon	200	10	190	0		black dragons
-258	Black dragon	200	10	190	0		black dragons
-259	Black dragon	200	10	190	0		black dragons
-261	Green dragon	68	10	75	0		green dragons
-262	Green dragon	68	10	75	0		green dragons
-263	Green dragon	68	10	75	0		green dragons
-264	Green dragon	68	10	75	0		green dragons
-271	Bronze dragon	112	10	122	0		metal dragons
-273	Iron dragon	165	10	165	0		metal dragons
+253	Black dragon	200	10	190	0	r	black dragons
+254	Black dragon	200	10	190	0	r	black dragons
+255	Black dragon	200	10	190	0	r	black dragons
+256	Black dragon	200	10	190	0	r	black dragons
+257	Black dragon	200	10	190	0	r	black dragons
+258	Black dragon	200	10	190	0	r	black dragons
+259	Black dragon	200	10	190	0	r	black dragons
+261	Green dragon	68	10	75	0	r	green dragons
+262	Green dragon	68	10	75	0	r	green dragons
+263	Green dragon	68	10	75	0	r	green dragons
+264	Green dragon	68	10	75	0	r	green dragons
+271	Bronze dragon	112	10	122	0	r	metal dragons
+273	Iron dragon	165	10	165	0	r	metal dragons
 398	Guard (Hosidius)	16	5	22	0		
 400	Guard (Hosidius)	16	5	22	0		
 413	Gargoyle	107	-20	105	-2		gargoyles
@@ -2978,16 +2978,16 @@
 735	Bandit (Pollnivneach)	30	0	30	0		
 737	Bandit (Pollnivneach)	20	0	30	0		
 798	Giant Scarab	169	149	130	0		scabarites
-867	Zogre	35	0	71	0	u	ogres;zombies
-868	Zogre	35	0	71	0	u	ogres;zombies
-869	Zogre	35	0	71	0	u	ogres;zombies
-870	Zogre	35	0	71	0	u	ogres;zombies
-871	Zogre	35	0	71	0	u	ogres;zombies
-873	Zogre	35	0	71	0	u	ogres;zombies
-874	Zogre	35	0	71	0	u	ogres;zombies
-875	Zogre	35	0	71	0	u	ogres;zombies
-876	Zogre	35	0	71	0	u	ogres;zombies
-877	Zogre	35	0	71	0	u	ogres;zombies
+867	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+868	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+869	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+870	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+871	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+873	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+874	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+875	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+876	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
+877	Zogre	35	0	71	0	u	ogres;zombies	QUARTER
 932	Thrower Troll	30	200	95	0		trolls
 933	Thrower Troll	30	200	95	0		trolls
 934	Thrower Troll	30	200	95	0		trolls
@@ -3030,7 +3030,7 @@
 1253	Evil Creature	1	0	1	0		
 1256	Evil Creature	1	0	1	0		
 1327	Tyras guard	100	79	110	0		
-1364	Slagilith	75	50	60	0		
+1364	Slagilith	75	50	60	0			THIRD
 1378	The Kendal	60	20	50	0		
 1461	Mugger	5	0	8	0		
 1603	Kolodion	20	0	3	0		
@@ -3062,7 +3062,7 @@
 1793	Goat	20	10	21	0		
 1796	Goat	20	10	21	0		
 1853	Rabbit	1	0	1	0		
-1872	Baby black dragon	70	5	80	0		black dragons
+1872	Baby black dragon	70	5	80	0	r	black dragons
 2006	Lesser demon	71	0	79	0	d	lesser demons
 2007	Lesser demon	71	0	79	0	d	lesser demons
 2008	Lesser demon	71	0	79	0	d	lesser demons
@@ -3094,11 +3094,11 @@
 2093	Moss giant	30	0	60	0		moss giants
 2095	Ogre	43	0	60	0		ogres
 2096	Ogre	43	0	60	0		ogres
-2138	Cyclops	55	0	150	0		hill giants
-2139	Cyclops	55	0	150	0		hill giants
-2140	Cyclops	55	0	150	0		hill giants
-2141	Cyclops	55	0	150	0		hill giants
-2142	Cyclops	55	0	150	0		hill giants
+2138	Cyclops	55	0	150	0		hill giants	IMMUNE
+2139	Cyclops	55	0	150	0		hill giants	IMMUNE
+2140	Cyclops	55	0	150	0		hill giants	IMMUNE
+2141	Cyclops	55	0	150	0		hill giants	IMMUNE
+2142	Cyclops	55	0	150	0		hill giants	IMMUNE
 2155	TzHaar-Mej	80	0	100	0		tzhaar
 2156	TzHaar-Mej	80	0	100	0		tzhaar
 2157	TzHaar-Mej	80	0	100	0		tzhaar
@@ -3125,10 +3125,10 @@
 2238	Ork	60	13	110	0		
 2239	Ork	60	13	110	0		
 2240	Ork	60	13	110	0		
-2465	Cyclops	26	0	75	0		hill giants
-2466	Cyclops	35	0	100	0		hill giants
-2467	Cyclops	26	0	75	0		hill giants
-2468	Cyclops	35	0	100	0		hill giants
+2465	Cyclops	26	0	75	0		hill giants	IMMUNE
+2466	Cyclops	35	0	100	0		hill giants	IMMUNE
+2467	Cyclops	26	0	75	0		hill giants	IMMUNE
+2468	Cyclops	35	0	100	0		hill giants	IMMUNE
 2489	Goblin (Vault of War)	14	0	22	0		goblins
 2511	Giant rat	22	0	25	0		rats
 2512	Giant rat	22	0	25	0		rats
@@ -3142,7 +3142,7 @@
 2532	Ghost	68	45	75	0	u	ghosts
 2533	Ghost	68	45	75	0	u	ghosts
 2534	Ghost	68	45	75	0	u	ghosts
-2642	King Black Dragon	240	40	240	0		black dragons;bosses
+2642	King Black Dragon	240	40	240	0	r	black dragons;bosses
 2805	Chicken	1	-42	3	0		birds
 2806	Chicken	1	-42	3	0		birds
 2855	Rat	1	-42	2	0		rats
@@ -3197,53 +3197,53 @@
 3662	Chicken	1	-42	3	0		birds
 3665	Rabbit	1	-42	5	0		
 3693	Vampyre Juvenile	30	0	60	0		vampyres
-3695	Vampyre Juvinate	30	0	85	0		vampyres
+3695	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
 3696	Vampyre Juvenile	30	0	60	0		vampyres
 3697	Vampyre Juvenile	30	0	60	0		vampyres
-3698	Vampyre Juvinate	30	0	85	0		vampyres
-3699	Vampyre Juvinate	30	0	85	0		vampyres
+3698	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+3699	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
 3708	Feral Vampyre	30	0	80	0		vampyres
-3713	Vyrewatch	85	0	90	0		vampyres
-3714	Vyrewatch	85	0	90	0		vampyres
-3715	Vyrewatch	85	0	105	0		vampyres
-3716	Vyrewatch	85	0	110	0		vampyres
-3717	Vyrewatch	85	0	90	0		vampyres
-3718	Vyrewatch	85	0	90	0		vampyres
-3719	Vyrewatch	85	0	105	0		vampyres
-3720	Vyrewatch	85	0	110	0		vampyres
-3721	Vyrewatch	85	0	90	0		vampyres
-3722	Vyrewatch	85	0	90	0		vampyres
-3723	Vyrewatch	85	0	105	0		vampyres
-3724	Vyrewatch	85	0	110	0		vampyres
-3725	Vyrewatch	85	0	90	0		vampyres
-3726	Vyrewatch	85	0	90	0		vampyres
-3727	Vyrewatch	85	0	105	0		vampyres
-3728	Vyrewatch	85	0	110	0		vampyres
-3729	Vyrewatch	85	0	90	0		vampyres
-3730	Vyrewatch	85	0	90	0		vampyres
-3731	Vyrewatch	85	0	105	0		vampyres
-3732	Vyrewatch	85	0	110	0		vampyres
-3735	Vanstrom Klause	150	0	155	0		
-3736	Vanstrom Klause	150	0	155	0		
-3737	Vanstrom Klause	150	0	155	0		
-3738	Vanstrom Klause	150	0	155	0		
-3739	Vanstrom Klause	150	0	155	0		
-3748	Vyrewatch	85	0	90	0		vampyres
-3749	Vyrewatch	85	0	90	0		vampyres
-3750	Vyrewatch	85	0	105	0		vampyres
-3751	Vyrewatch	85	0	110	0		vampyres
-3752	Vyrewatch	85	0	90	0		vampyres
-3753	Vyrewatch	85	0	90	0		vampyres
-3754	Vyrewatch	85	0	105	0		vampyres
-3755	Vyrewatch	85	0	110	0		vampyres
-3756	Vyrewatch	85	0	90	0		vampyres
-3757	Vyrewatch	85	0	90	0		vampyres
-3758	Vyrewatch	85	0	105	0		vampyres
-3759	Vyrewatch	85	0	110	0		vampyres
-3760	Vyrewatch	85	0	90	0		vampyres
-3761	Vyrewatch	85	0	90	0		vampyres
-3762	Vyrewatch	85	0	105	0		vampyres
-3763	Vyrewatch	85	0	110	0		vampyres
+3713	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3714	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3715	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3716	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3717	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3718	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3719	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3720	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3721	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3722	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3723	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3724	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3725	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3726	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3727	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3728	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3729	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3730	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3731	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3732	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3735	Vanstrom Klause	150	0	155	0			IMMUNE
+3736	Vanstrom Klause	150	0	155	0			IMMUNE
+3737	Vanstrom Klause	150	0	155	0			IMMUNE
+3738	Vanstrom Klause	150	0	155	0			IMMUNE
+3739	Vanstrom Klause	150	0	155	0			IMMUNE
+3748	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3749	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3750	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3751	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3752	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3753	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3754	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3755	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3756	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3757	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3758	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3759	Vyrewatch	85	0	110	0		vampyres	IMMUNE
+3760	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3761	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+3762	Vyrewatch	85	0	105	0		vampyres	IMMUNE
+3763	Vyrewatch	85	0	110	0		vampyres	IMMUNE
 3852	Moss giant	30	0	85	0		moss giants
 3909	Bear Cub	10	0	20	0		bears
 3981	Zombie (Melzar's Maze)	16	11	30	0	u	zombies
@@ -3281,17 +3281,17 @@
 4359	Sir Tristram	99	0	105	0		
 4360	Sir Pelleas	98	0	99	0		
 4361	Sir Bedivere	99	0	90	0		
-4428	Vampyre Juvinate	30	0	85	0		vampyres
-4429	Vampyre Juvinate	30	0	85	0		vampyres
-4430	Vampyre Juvinate	30	0	85	0		vampyres
-4432	Vampyre Juvinate	30	0	85	0		vampyres
+4428	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+4429	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+4430	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+4432	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
 4437	Vampyre Juvenile	30	0	60	0		vampyres
 4438	Vampyre Juvenile	30	0	60	0		vampyres
 4439	Vampyre Juvenile	30	0	60	0		vampyres
 4484	Gadderanks	70	10	20	0		
 4485	Gadderanks	70	10	20	0		
-4486	Vampyre Juvinate	30	0	60	0		vampyres
-4487	Vampyre Juvinate	30	0	85	0		vampyres
+4486	Vampyre Juvinate	30	0	60	0		vampyres	VAMPYRE
+4487	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
 4492	Skeleton fremennik	30	15	25	0	u	skeletons
 4493	Skeleton fremennik	30	15	25	0	u	skeletons
 4495	Skeleton fremennik	35	15	35	0	u	skeletons
@@ -3366,9 +3366,9 @@
 5350	Undead one	65	0	59	0	u	zombies
 5351	Undead one	65	0	59	0	u	zombies
 5512	Gardener	7	0	7	0		
-5637	Vampyre Juvinate	45	0	50	0		vampyres
-5638	Vampyre Juvinate	55	0	100	0		vampyres
-5639	Vampyre Juvinate	65	0	150	0		vampyres
+5637	Vampyre Juvinate	45	0	50	0		vampyres	VAMPYRE
+5638	Vampyre Juvinate	55	0	100	0		vampyres	VAMPYRE
+5639	Vampyre Juvinate	65	0	150	0		vampyres	VAMPYRE
 5649	Undead Lumberjack	10	0	10	0	u	zombies
 5650	Undead Lumberjack	10	0	10	0	u	zombies
 5651	Undead Lumberjack	10	0	10	0	u	zombies
@@ -3542,14 +3542,14 @@
 7531	Vespula	88	60	200	0		
 7532	Vespula	88	60	200	0		
 7539	Vespine soldier	40	0	100	0		
-7541	Tekton	205	0	300	0		
-7542	Tekton	205	0	300	0		
-7553	Great Olm	175	200	600	0		
-7554	Great Olm	150	50	800	0		
-7555	Great Olm	175	200	600	0		
+7541	Tekton	205	0	300	0			IMMUNE
+7542	Tekton	205	0	300	0			IMMUNE
+7553	Great Olm	175	200	600	0	r		THIRD
+7554	Great Olm	150	50	800	0	r	
+7555	Great Olm	175	200	600	0	r		THIRD
 7563	Muttadile	220	0	250	0		
 7567	Vasa Nistirio	175	30	300	0		
-7571	Guardian (Chambers of Xeric)	100	0	250	0		
+7571	Guardian (Chambers of Xeric)	100	0	250	0			IMMUNE
 7574	Lizardman shaman (Chambers of Xeric)	210	0	190	0		lizardmen
 7605	Skeletal Mystic	187	75	160	0	u	skeletons
 7606	Skeletal Mystic	187	75	160	0	u	skeletons
@@ -3570,77 +3570,77 @@
 7744	Lizardman shaman	140	0	150	0		lizardmen
 7745	Lizardman shaman	140	0	150	0		lizardmen
 7853	Dawn	100	0	450	0		bosses;gargoyles
-7854	Dusk	100	0	450	-1		bosses;gargoyles
-7855	Dusk	100	0	450	-1		bosses;gargoyles
-7858	Justiciar Zachariah	100	200	320	0		
-7859	Derwen	100	200	320	0		
-7860	Porazdir	100	200	320	0	d	black demons
-7862	Black dragon	200	10	250	0		black dragons
-7863	Black dragon	200	10	250	0		black dragons
+7854	Dusk	100	0	450	-1		bosses;gargoyles	IMMUNE
+7855	Dusk	100	0	450	-1		bosses;gargoyles	IMMUNE
+7858	Justiciar Zachariah	100	200	320	0			IMMUNE
+7859	Derwen	100	200	320	0			IMMUNE
+7860	Porazdir	100	200	320	0	d	black demons	IMMUNE
+7862	Black dragon	200	10	250	0	r	black dragons
+7863	Black dragon	200	10	250	0	r	black dragons
 7866	Lesser demon	71	0	110	0	d	lesser demons
 7867	Lesser demon	71	0	110	0	d	lesser demons
-7869	Green dragon	68	10	100	0		green dragons
-7870	Green dragon	68	10	100	0		green dragons
+7869	Green dragon	68	10	100	0	r	green dragons
+7870	Green dragon	68	10	100	0	r	green dragons
 7872	Greater demon	81	0	120	0	d	greater demons
 7873	Greater demon	81	0	120	0	d	greater demons
 7875	Black demon	152	0	200	0	d	black demons
 7876	Black demon	152	0	200	0	d	black demons
-7882	Dusk	100	0	450	-1		bosses;gargoyles
-7883	Dusk	100	0	450	-1		bosses;gargoyles
+7882	Dusk	100	0	450	-1		bosses;gargoyles	IMMUNE
+7883	Dusk	100	0	450	-1		bosses;gargoyles	IMMUNE
 7884	Dawn	100	0	450	0		bosses;gargoyles
 7885	Dawn	100	0	450	0		bosses;gargoyles
-7886	Dusk	100	0	450	-1		bosses;gargoyles
-7888	Dusk	150	0	450	0		bosses;gargoyles
-7889	Dusk	150	0	450	0		bosses;gargoyles
+7886	Dusk	100	0	450	-1		bosses;gargoyles	IMMUNE
+7888	Dusk	150	0	450	0		bosses;gargoyles	IMMUNE
+7889	Dusk	150	0	450	0		bosses;gargoyles	IMMUNE
 7992	Ogress Shaman	82	8	82	0		ogres
-8060	Vorkath	164	80	460	0	u	blue dragons;bosses;zombies
-8061	Vorkath	214	26	750	0	u	blue dragons;bosses;zombies
-8073	Green dragon	68	10	75	0		green dragons
-8075	Red dragon	130	10	140	0		red dragons
-8076	Green dragon	68	10	75	0		green dragons
-8078	Red dragon	130	10	140	0		red dragons
-8079	Red dragon	130	10	140	0		red dragons
-8080	Iron dragon	165	10	165	0		metal dragons
-8082	Green dragon	68	10	75	0		green dragons
-8084	Black dragon	200	10	190	0		black dragons
-8085	Black dragon	200	10	190	0		black dragons
-8087	Brutal red dragon	198	10	285	0		red dragons
-8088	Mithril dragon	268	20	254	0		metal dragons
-8089	Mithril dragon	268	20	254	0		metal dragons
-8090	Adamant dragon	272	65	295	0		metal dragons
-8091	Rune dragon	276	50	330	0		metal dragons
-8092	Brutal black dragon	258	10	315	0		black dragons
-8093	Brutal black dragon	258	10	315	0		black dragons
-8095	Galvek	188	86	1200	0		
+8060	Vorkath	164	80	460	0	ur	blue dragons;bosses;zombies
+8061	Vorkath	214	26	750	0	ur	blue dragons;bosses;zombies
+8073	Green dragon	68	10	75	0	r	green dragons
+8075	Red dragon	130	10	140	0	r	red dragons
+8076	Green dragon	68	10	75	0	r	green dragons
+8078	Red dragon	130	10	140	0	r	red dragons
+8079	Red dragon	130	10	140	0	r	red dragons
+8080	Iron dragon	165	10	165	0	r	metal dragons
+8082	Green dragon	68	10	75	0	r	green dragons
+8084	Black dragon	200	10	190	0	r	black dragons
+8085	Black dragon	200	10	190	0	r	black dragons
+8087	Brutal red dragon	198	10	285	0	r	red dragons
+8088	Mithril dragon	268	20	254	0	r	metal dragons
+8089	Mithril dragon	268	20	254	0	r	metal dragons
+8090	Adamant dragon	272	65	295	0	r	metal dragons
+8091	Rune dragon	276	50	330	0	r	metal dragons
+8092	Brutal black dragon	258	10	315	0	r	black dragons
+8093	Brutal black dragon	258	10	315	0	r	black dragons
+8095	Galvek	188	86	1200	0	r	
 8138	Spider (Ungael)	20	20	4	0		spiders
 8149	White Knight	21	54	52	0		
-8177	Galvek	188	86	1200	0		
-8178	Galvek	188	86	1200	0		
-8179	Galvek	188	86	1200	0		
-8239	Vanstrom Klause	150	0	155	0		
-8240	Vanstrom Klause	150	0	155	0		
-8243	Ranis Drakan	120	60	400	0		vampyres
-8244	Ranis Drakan	120	60	400	0		vampyres
-8245	Ranis Drakan	120	60	400	0		vampyres
-8246	Ranis Drakan	120	60	400	0		vampyres
-8247	Ranis Drakan	120	60	400	0		vampyres
-8253	Vyrewatch	75	0	75	0		vampyres
-8254	Vyrewatch	75	0	75	0		vampyres
-8255	Vyrewatch	75	0	75	0		vampyres
-8256	Vyrewatch	75	0	75	0		vampyres
-8257	Vyrewatch	75	0	75	0		vampyres
-8258	Vyrewatch	75	0	75	0		vampyres
-8259	Vyrewatch	75	0	75	0		vampyres
+8177	Galvek	188	86	1200	0	r	
+8178	Galvek	188	86	1200	0	r	
+8179	Galvek	188	86	1200	0	r	
+8239	Vanstrom Klause	150	0	155	0			IMMUNE
+8240	Vanstrom Klause	150	0	155	0			IMMUNE
+8243	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
+8244	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
+8245	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
+8246	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
+8247	Ranis Drakan	120	60	400	0		vampyres	IMMUNE
+8253	Vyrewatch	75	0	75	0		vampyres	IMMUNE
+8254	Vyrewatch	75	0	75	0		vampyres	IMMUNE
+8255	Vyrewatch	75	0	75	0		vampyres	IMMUNE
+8256	Vyrewatch	75	0	75	0		vampyres	IMMUNE
+8257	Vyrewatch	75	0	75	0		vampyres	IMMUNE
+8258	Vyrewatch	75	0	75	0		vampyres	IMMUNE
+8259	Vyrewatch	75	0	75	0		vampyres	IMMUNE
 8261	Abomination	110	180	200	0		
 8262	Abomination	110	180	200	0		
-8300	Vyrewatch	85	0	90	0		vampyres
-8301	Vyrewatch	85	0	90	0		vampyres
-8302	Vyrewatch	85	0	90	0		vampyres
-8303	Vyrewatch	85	0	90	0		vampyres
-8304	Vyrewatch	85	0	90	0		vampyres
-8305	Vyrewatch	85	0	90	0		vampyres
-8306	Vyrewatch	85	0	90	0		vampyres
-8307	Vyrewatch	85	0	90	0		vampyres
+8300	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8301	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8302	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8303	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8304	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8305	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8306	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+8307	Vyrewatch	85	0	90	0		vampyres	IMMUNE
 8348	Nylocas Ischyros	1	0	11	0		
 8349	Nylocas Toxobolos	1	0	11	0		
 8350	Nylocas Hagios	1	0	11	0		
@@ -3650,8 +3650,8 @@
 8355	Nylocas Vasilias	50	0	2500	0		
 8356	Nylocas Vasilias	50	0	2500	0		
 8357	Nylocas Vasilias	50	0	2500	0		
-8370	Verzik Vitur	20	20	2000	0		
-8371	Verzik Vitur	20	20	2000	0		
+8370	Verzik Vitur	20	20	2000	0			LIMIT_3
+8371	Verzik Vitur	20	20	2000	0			LIMIT_3
 8373	Verzik Vitur	200	250	3500	0		
 8375	Verzik Vitur	150	230	3500	0		
 8388	Sotetseg	200	150	4000	0		
@@ -3661,17 +3661,17 @@
 8430	Mother	170	0	235	0		
 8513	Tormented Soul	10	0	20	0	u	
 8563	Lizardman	52	0	60	0		lizardmen
-8613	Drake	120	0	225	2		drakes
-8616	Alchemical Hydra	100	45	1100	0		bosses;hydras
-8617	Alchemical Hydra	100	45	1100	0		bosses;hydras
-8618	Alchemical Hydra	100	45	1100	0		bosses;hydras
-8622	Alchemical Hydra	100	45	1100	0		bosses;hydras
+8613	Drake	120	0	225	2	r	drakes
+8616	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
+8617	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
+8618	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
+8622	Alchemical Hydra	100	45	1100	0	r	bosses;hydras
 8759	Iorwerth Warrior	80	50	105	0		elves
 8871	Essyllt	104	120	320	0		
 8872	Essyllt	104	120	320	0		
-8918	Fragment of Seren	102	480	1000	0		
-8919	Fragment of Seren	102	480	1000	0		
-8920	Fragment of Seren	102	480	1000	0		
+8918	Fragment of Seren	102	480	1000	0			SEREN
+8919	Fragment of Seren	102	480	1000	0			SEREN
+8920	Fragment of Seren	102	480	1000	0			SEREN
 8945	Tyras guard	100	79	110	0		
 8950	Essyllt	104	120	320	0		
 8961	Tyras guard	100	79	110	0		
@@ -3715,34 +3715,34 @@
 9460	The Nightmare	150	600	2400	0		
 9488	Chicken	1	-42	3	0		birds
 9503	Iorwerth Warrior	80	50	105	0		elves
-9562	Damien Leucurte	160	30	217	0		vampyres
-9563	Damien Leucurte	160	30	217	0		vampyres
-9564	Damien Leucurte	160	30	217	0		vampyres
-9568	Vanstrom Klause	180	34	750	0		vampyres
-9569	Vanstrom Klause	180	34	750	0		vampyres
-9570	Vanstrom Klause	180	34	750	0		vampyres
-9571	Vanstrom Klause	180	34	750	0		vampyres
+9562	Damien Leucurte	160	30	217	0		vampyres	IMMUNE
+9563	Damien Leucurte	160	30	217	0		vampyres	IMMUNE
+9564	Damien Leucurte	160	30	217	0		vampyres	IMMUNE
+9568	Vanstrom Klause	180	34	750	0		vampyres	IMMUNE
+9569	Vanstrom Klause	180	34	750	0		vampyres	IMMUNE
+9570	Vanstrom Klause	180	34	750	0		vampyres	IMMUNE
+9571	Vanstrom Klause	180	34	750	0		vampyres	IMMUNE
 9612	Nail beast	2	0	55	0		
 9613	Nail beast	40	0	75	0		
-9615	Vampyre Juvinate	65	0	150	0		vampyres
-9616	Vampyre Juvinate	65	0	150	0		vampyres
-9617	Vampyre Juvinate	65	0	150	0		vampyres
-9632	Vanstrom Klause	180	34	750	0		vampyres
+9615	Vampyre Juvinate	65	0	150	0		vampyres	VAMPYRE
+9616	Vampyre Juvinate	65	0	150	0		vampyres	VAMPYRE
+9617	Vampyre Juvinate	65	0	150	0		vampyres	VAMPYRE
+9632	Vanstrom Klause	180	34	750	0		vampyres	IMMUNE
 9635	Gadderanks	70	10	20	0		
-9728	Vampyre Juvinate	30	0	85	0		vampyres
-9729	Vampyre Juvinate	30	0	85	0		vampyres
-9730	Vampyre Juvinate	30	0	85	0		vampyres
+9728	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+9729	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
+9730	Vampyre Juvinate	30	0	85	0		vampyres	VAMPYRE
 9732	Vampyre Juvenile	30	0	60	0		vampyres
 9733	Vampyre Juvenile	30	0	60	0		vampyres
 9734	Vampyre Juvenile	30	0	60	0		vampyres
-9735	Vyrewatch	85	0	90	0		vampyres
-9736	Vyrewatch	85	0	90	0		vampyres
-9737	Vyrewatch	85	0	90	0		vampyres
-9738	Vyrewatch	85	0	90	0		vampyres
-9739	Vyrewatch	85	0	90	0		vampyres
-9740	Vyrewatch	85	0	90	0		vampyres
-9741	Vyrewatch	85	0	90	0		vampyres
-9742	Vyrewatch	85	0	90	0		vampyres
+9735	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9736	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9737	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9738	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9739	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9740	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9741	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+9742	Vyrewatch	85	0	90	0		vampyres	IMMUNE
 10494	Chicken	1	-42	3	0		birds
 10496	Chicken	1	-42	3	0		birds
 10497	Chicken	1	-42	3	0		birds
@@ -3785,12 +3785,12 @@
 10810	Nylocas Vasilias	50	0	2500	0		
 10821	Blood spawn	0	0	7	0		
 10829	Blood spawn	0	0	7	0		
-10831	Verzik Vitur	10	10	1200	0		
-10832	Verzik Vitur	10	10	1200	0		
+10831	Verzik Vitur	10	10	1200	0			LIMIT_3
+10832	Verzik Vitur	10	10	1200	0			LIMIT_3
 10834	Verzik Vitur	120	180	1600	0		
 10836	Verzik Vitur	120	100	2400	0		
-10848	Verzik Vitur	20	20	2000	0		
-10849	Verzik Vitur	20	20	2000	0		
+10848	Verzik Vitur	20	20	2000	0			LIMIT_3
+10849	Verzik Vitur	20	20	2000	0			LIMIT_3
 10851	Verzik Vitur	200	250	3500	0		
 10853	Verzik Vitur	150	230	3500	0		
 10858	Nylocas Ischyros	0	0	25	0		
@@ -3847,8 +3847,8 @@
 11483	Champion of Scabaras	160	5	600	0		
 11583	Jackal	15	0	27	0		dogs
 11585	Locust	1	0	27	0		
-11754	Elidinis' Warden	100	70	140	0		
-11757	Tumeken's Warden	100	70	140	0		
+11754	Elidinis' Warden	100	70	140	0			WARDENS
+11757	Tumeken's Warden	100	70	140	0			WARDENS
 11779	Ba-Ba	80	120	380	0		
 11780	Ba-Ba	80	120	380	0		
 11790	Akkha	80	60	400	0		
@@ -3981,8 +3981,8 @@
 13791	Frost Crab	1	0	60	0		crabs
 13792	Frost Crab	1	0	60	0		crabs
 13815	Minotaur (Meat and Greet)	100	140	240	0		
-14010	The Hueycoatl	125	350	2500	0		
-14013	The Hueycoatl	125	350	2500	0		
+14010	The Hueycoatl	125	350	2500	0	r	
+14013	The Hueycoatl	125	350	2500	0	r	
 14042	Bat	5	0	8	0		bats
 14043	Unicorn	13	0	19	0		
 14138	Jonny the Beard	1	0	8	0		
@@ -4005,7 +4005,7 @@
 15440	Giant mosquito	45	0	3	0		
 15441	Leech	35	0	45	0		
 16224	Sanguidae	30	10	10	0		
-16229	Ancient feral vyre	88	0	81	0		
+16229	Ancient feral vyre	88	0	81	0			IMMUNE
 16271	Monk of Zamorak (Paterdomus)	22	0	20	0		
 16272	Monk of Zamorak (Paterdomus)	12	0	10	0		
 16273	Monk of Zamorak (Paterdomus)	25	0	25	0		
@@ -4036,29 +4036,30 @@
 16676	Ocellus	250	80	1000	0		
 16836	Outlaw (Mudfoot's Big Adventure)	3	8	9	0		
 19597	Pete Kayer	120	0	115	0		
-677	Goblin (historical)	4	0	12	0		
-678	Goblin (historical)	4	0	12	0		
-2194	Tok-Xil	60	0	40	0		
-3122	Tok-Xil	60	0	40	0		
-3124	Yt-MejKot	120	0	80	0		
-3126	Ket-Zek	240	0	160	0		
+53	Zombie	16	11	30	0	u	zombies
+677	Goblin (historical)	4	0	12	0		goblins
+678	Goblin (historical)	4	0	12	0		goblins
+2194	Tok-Xil	60	0	40	0		tzhaar
+3122	Tok-Xil	60	0	40	0		tzhaar
+3124	Yt-MejKot	120	0	80	0		tzhaar
+3126	Ket-Zek	240	0	160	0		tzhaar
 3268	Woman (historical)	1	-21	7	0		
 3361	Guard (Deadman Mode)	300	8	800	0		
-6492	Kree'arra (PvM Arena)	260	200	255	0		
-6493	Commander Zilyana (PvM Arena)	300	100	255	0		
-6494	General Graardor (PvM Arena)	250	90	255	0		
-6495	K'ril Tsutsaroth (PvM Arena)	270	80	255	0	d	
-6496	Dagannoth Supreme (PvM Arena)	128	550	255	0		
-6497	Dagannoth Prime (PvM Arena)	255	10	255	0		
-6498	Dagannoth Rex (PvM Arena)	255	255	255	0		
-6499	Giant Mole (PvM Arena)	200	60	200	0		
-6500	Kalphite Queen (PvM Arena)	300	100	255	0		
-6501	Kalphite Queen (PvM Arena)	300	10	255	0		
-6502	King Black Dragon (PvM Arena)	240	70	240	0		
-6503	Callisto (PvM Arena)	440	230	255	0		
-6504	Venenatis (PvM Arena)	490	100	255	0		
-6505	Chaos Elemental (PvM Arena)	270	70	250	0		
-6506	TzTok-Jad (PvM Arena)	480	0	250	0		
+6492	Kree'arra (PvM Arena)	260	200	255	0		aviansie;bosses
+6493	Commander Zilyana (PvM Arena)	300	100	255	0		bosses
+6494	General Graardor (PvM Arena)	250	90	255	0		bosses
+6495	K'ril Tsutsaroth (PvM Arena)	270	80	255	0	d	bosses;greater demons
+6496	Dagannoth Supreme (PvM Arena)	128	550	255	0		bosses;dagannoth
+6497	Dagannoth Prime (PvM Arena)	255	10	255	0		bosses;dagannoth
+6498	Dagannoth Rex (PvM Arena)	255	255	255	0		bosses;dagannoth
+6499	Giant Mole (PvM Arena)	200	60	200	0		bosses
+6500	Kalphite Queen (PvM Arena)	300	100	255	0		bosses;kalphite
+6501	Kalphite Queen (PvM Arena)	300	10	255	0		bosses;kalphite
+6502	King Black Dragon (PvM Arena)	240	70	240	0	r	black dragons;bosses
+6503	Callisto (PvM Arena)	440	230	255	0		bears;bosses
+6504	Venenatis (PvM Arena)	490	100	255	0		bosses;spiders
+6505	Chaos Elemental (PvM Arena)	270	70	250	0		bosses
+6506	TzTok-Jad (PvM Arena)	480	0	250	0		tzhaar
 6574	Guard (Deadman Mode)	300	8	800	0		
 6575	Guard (Deadman Mode)	300	8	800	0		
 6576	Guard (Deadman Mode)	300	8	800	0		
@@ -4073,12 +4074,12 @@
 6700	Guard (Deadman Mode)	300	8	800	0		
 6701	Guard (Deadman Mode)	300	8	800	0		
 6702	Guard (Deadman Mode)	300	8	800	0		
-7544	Tekton	246	0	450	0		
-7545	Tekton	246	0	450	0		
+7544	Tekton	246	0	450	0			IMMUNE
+7545	Tekton	246	0	450	0			IMMUNE
 7549	Scavenger beast	67	0	45	0		
-7570	Guardian (Chambers of Xeric)	150	0	375	0		
-7572	Guardian (Chambers of Xeric)	150	0	375	0		
-7585	Ice demon	240	140	210	0	d	
+7570	Guardian (Chambers of Xeric)	150	0	375	0			IMMUNE
+7572	Guardian (Chambers of Xeric)	150	0	375	0			IMMUNE
+7585	Ice demon	240	140	210	0	d		THIRD
 11199	Guard (Deadman Mode)	300	8	800	0		
 11200	Guard (Deadman Mode)	300	8	800	0		
 11201	Guard (Deadman Mode)	300	8	800	0		
@@ -4096,34 +4097,55 @@
 12092	Alomone	4	0	25	0		
 12093	Alomone	4	0	25	0		
 12094	Alomone	4	0	25	0		
-12193	Duke Sucellus	215	300	330	0	d	
-12194	Duke Sucellus	215	300	330	0	d	
+12193	Duke Sucellus	215	300	330	0	d	bosses
+12194	Duke Sucellus	215	300	330	0	d	bosses
 12460	Guard (Deadman Mode)	300	8	800	0		
 12461	Guard (Deadman Mode)	300	8	800	0		
-14012	The Hueycoatl	125	350	2500	0		
+14012	The Hueycoatl	125	350	2500	0	r	
 14146	Black dragon (Echo)	200	0	190	0		
 15564	Zemouregal (Deadman)	125	15	500	0		
 15566	Guard (Deadman Mode)	300	8	800	0		
 15568	Guard (Deadman Mode)	300	8	800	0		
 15610	Black dragon (Echo)	200	0	190	0		
-15612	Cerberus (Echo)	115	70	1620	0	d	
-15616	Kalphite Queen (Echo)	300	65	561	0		
-15617	Kalphite Queen (Echo)	300	10	561	0		
+15612	Cerberus (Echo)	115	70	1620	0	d	bosses;hellhounds
+15616	Kalphite Queen (Echo)	300	65	561	0		bosses;kalphite
+15617	Kalphite Queen (Echo)	300	10	561	0		bosses;kalphite
 16653	Animated Sword	115	0	120	0		
 16660	Archive Guardian	260	50	1100	0		
-16661	Inert Guardian (Wall)	50	0	150	0		
-16662	Inert Guardian (Wall)	50	0	150	0		
+16662	Inert Guardian	50	-20	150	-4		
 16883	Leech (A Shell of a Friend)	1	0	25	0		
 16885	SnelmLover500	35	0	35	0		
 16889	Sir Loin	40	75	65	0		
 16890	Fermenter of chaos	30	0	60	0		
-16891	Goblin meat tenderiser	30	0	50	0		
+16891	Goblin meat tenderiser	30	0	50	0		goblins
 16892	Gardener of Armadyl	50	55	90	0		
 16893	Bandit cactus cultivator	50	0	50	0		
+16909	Tolna	40	50	37	0		
+16910	Tolna	40	50	37	0		
+16911	Tolna	40	50	37	0		
 16912	Skeletal Horror	50	120	300	0		
 16913	Skeletal Horror	50	120	300	0		
-16917	Shade	60	0	90	-3	u	
-16919	Ancient Banshee	60	15	120	0		
+16917	Shade	60	0	90	-3	u	shades
+16919	Ancient Banshee	60	15	120	0		banshees
+16923	Skeletal Hand	1	0	15	0		crawling hands
+16933	Skeleton captain	50	2	100	0		skeletons
+16934	Skeleton captain	50	2	100	0		skeletons
+16935	Skeleton captain	90	2	100	0		skeletons
+16936	Skeleton captain	50	2	100	0		skeletons
+16937	Skeleton captain	50	2	100	0		skeletons
+16944	Ræun	265	255	1250	0		
+16971	Skeleton Fremennik (The Graveyard)	50	15	60	0	u	skeletons
+16972	Skeleton Fremennik (The Graveyard)	50	15	60	0	u	skeletons
+16973	Skeleton Fremennik (The Graveyard)	50	15	60	0	u	skeletons
+16974	Skeleton Fremennik (The Graveyard)	50	15	55	0	u	skeletons
+16975	Skeleton Fremennik (The Graveyard)	50	15	60	0	u	skeletons
+16984	Combo Cameron	99	0	99	0		
+16988	TankTester	1	0	20	0		
+16989	DharokFan	1	0	99	0		
+16990	2Fast4U	1	0	30	0		
+16991	2Fast4U	1	0	99	0		
+16992	2Fast4U	1	0	99	0		
+16993	UrSpadeIsMine	75	0	99	0		
 8364	The Maiden of Sugadinti	200	0	3500	0		
 8365	The Maiden of Sugadinti	200	0	3500	0		
 10823	The Maiden of Sugadinti	200	0	3500	0		
@@ -4134,7 +4156,6 @@
 33	Zombie	10	0	22	0	u	zombies
 35	Zombie	10	0	22	0	u	zombies
 36	Zombie	10	0	22	0	u	zombies
-53	Zombie	16	11	30	0	u	zombies
 94	Ghost	18	5	25	0	u	ghosts
 96	Ghost	18	5	25	0	u	ghosts
 98	Ghost	18	5	25	0	u	ghosts
@@ -4149,7 +4170,7 @@
 3272	Guard (Hosidius)	16	5	22	0		
 4594	Rat	1	-42	2	0		rats
 4678	Mercenary	39	19	60	0		
-8081	Brutal green dragon	168	10	175	0		
+8081	Brutal green dragon	168	10	175	0	r	
 8922	Iorwerth Warrior	80	50	105	0		elves
 8923	Iorwerth Archer	80	70	105	0		elves
 9611	Mutated Bloodveld	30	0	170	0	d	bloodveld
@@ -4161,23 +4182,23 @@
 10818	The Maiden of Sugadinti	80	0	2000	0		
 10819	The Maiden of Sugadinti	80	0	2000	0		
 10861	Nylocas Athanatos	50	0	180	0		
-11169	Vyrewatch	85	0	90	0		vampyres
-11170	Vyrewatch	85	0	90	0		vampyres
-11171	Vyrewatch	85	0	90	0		vampyres
-11172	Vyrewatch	85	0	90	0		vampyres
+11169	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+11170	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+11171	Vyrewatch	85	0	90	0		vampyres	IMMUNE
+11172	Vyrewatch	85	0	90	0		vampyres	IMMUNE
 11493	Menaphite Akh	140	180	480	0		
 11509	Scarab Swarm	30	90	25	0		scabarites
 11894	Paladin	54	79	57	0		
 12594	Jal-ImKot	120	50	75	0		tzhaar
-12607	Lava dragon	220	20	230	0		lava dragons
-12608	Lava dragon	220	20	230	0		lava dragons
+12607	Lava dragon	220	20	230	0	r	lava dragons
+12608	Lava dragon	220	20	230	0	r	lava dragons
 12737	Armoured zombie (Zemouregal's Base)	68	10	75	1	u	zombies
 12756	Armoured zombie (Zemouregal's Base)	68	10	75	1	u	zombies
 12759	Armoured zombie (Zemouregal's Base)	68	10	75	1	u	zombies
 12760	Armoured zombie (Zemouregal's Base)	68	10	75	1	u	zombies
 12762	Armoured zombie (Zemouregal's Base)	68	10	75	1	u	zombies
-13010	Green dragon	68	10	75	0		green dragons
-13488	Green dragon	68	10	75	0		green dragons
+13010	Green dragon	68	10	75	0	r	green dragons
+13488	Green dragon	68	10	75	0	r	green dragons
 13603	Tormented Demon	150	90	600	0	d	greater demons
 13604	Tormented Demon	150	90	600	0	d	greater demons
 13605	Tormented Demon	150	90	600	0	d	greater demons

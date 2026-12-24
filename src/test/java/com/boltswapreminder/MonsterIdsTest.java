@@ -1,6 +1,7 @@
 package com.boltswapreminder;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -15,7 +16,8 @@ import org.junit.Test;
  * Every form a monster is fought in has its row (GitHub issue #1: Vorkath awake, the Demonic gorillas, each phase of the
  * Alchemical Hydra). NPC ids: OSRS Wiki infoboxes (Bucket table infobox_monster, read 2026-11-19); numbers: the OSRS Wiki DPS
  * calculator's monster data of 2026-11-11, then the wiki's infoboxes for forms the calculator
- * has no version for, then the game cache of 2026-11-18 for NPCs defined as the same fight.
+ * has no version for or still has with older numbers (read 2026-12-24), then the game cache of 2026-11-18
+ * for NPCs defined as the same fight.
  */
 public class MonsterIdsTest
 {
@@ -95,16 +97,52 @@ public class MonsterIdsTest
 	}
 
 	@Test
-	public void theReportedVorkathSetupIsCompared() throws Exception
+	public void theNumbersTheGameChangedAreTheNewOnes() throws Exception
 	{
-		// the report of 2026-10-29: a blessing in the ammunition slot, ruby dragon bolts (e) in Dizana's quiver, diamond
-		// dragon bolts (e) in the inventory, a Dragon hunter crossbow (b) and the Salve amulet(ei), at Vorkath
+		BoltData data = new BoltData();
+		// the Fractured Archive's bosses since 11 November 2026 (they had 1500, 600 and 2600 hitpoints)
+		is(data, 16640, "Bork", 300, 1650);
+		is(data, 16641, "The Smorks", 220, 650);
+		is(data, 16684, "Xarth", 170, 2450);
+		// numbers the wiki found later: the imp's Defence, and the Inert Guardian that can be attacked (16661 cannot)
+		assertEquals(50, data.monster(16650).defenceLevel);
+		is(data, 16662, "Inert Guardian", 50, 150);
+		assertEquals(-20, data.monster(16662).heavyDefence);
+		assertEquals(-4, data.monster(16662).flatArmour);
+		// flat armour that changes in the fight: Bork's from 8 up, the Eclipse Moon's 6 outside her clones
+		assertEquals(8, data.monster(16640).flatArmour);
+		assertEquals(6, data.monster(13012).flatArmour);
+		assertNull(data.monster(16661));
+		assertFalse("the Undead binder is not undead on the wiki", data.monster(16670).undead);
+		// monsters of November 2026: Ræun and the skeletons of The Graveyard
+		is(data, 16944, "R\u00e6un", 265, 1250);
+		is(data, 16974, "Skeleton Fremennik (The Graveyard)", 50, 55);
+		assertTrue(data.monster(16974).undead);
+	}
+
+	@Test
+	public void everyIdOfAMonsterIsOfItsTask() throws Exception
+	{
+		BoltData data = new BoltData();
+		// each monster of the Fight Caves has two ids: a Slayer helmet counts on both on a TzHaar task
+		for (int npc : new int[]{2193, 2194, 3121, 3122, 3123, 3124, 3125, 3126})
+		{
+			assertEquals("TzHaar task, " + npc, Boolean.TRUE, data.onTask("TzHaar", data.monster(npc)));
+		}
+		assertEquals(Boolean.TRUE, data.onTask("Shades", data.monster(16917)));
+		assertEquals(Boolean.TRUE, data.onTask("Banshees", data.monster(16919)));
+	}
+
+	@Test
+	public void aBlessingInTheSlotLeavesTheQuiversBoltsCompared() throws Exception
+	{
+		// a blessing in the ammunition slot, ruby dragon bolts (e) in Dizana's quiver, and the Salve amulet(ei) against an undead dragon
 		assertTrue(BoltSwapReminderPlugin.shotFromQuiver("Zaryte crossbow", "Honourable blessing", "Ruby dragon bolts (e)"));
-		assertTrue(BoltSwapReminderPlugin.firesGemBolts("Dragon hunter crossbow (b)"));
+		assertTrue(BoltSwapReminderPlugin.firesGemBolts("Dragon hunter crossbow"));
 		assertEquals(BoltCalc.Bolt.RUBY, BoltSwapReminderPlugin.kind("Ruby dragon bolts (e)"));
 		assertEquals(BoltCalc.Bolt.DIAMOND, BoltSwapReminderPlugin.kind("Diamond dragon bolts (e)"));
-		int[] salve = BoltSwapReminderPlugin.headOrNeck("Void ranger helm (l)(or)", "Salve amulet(ei)",
-			new BoltData().monster(8061).undead, false);
+		int[] salve = BoltSwapReminderPlugin.headOrNeck(new String[]{"Armadyl helmet", "Salve amulet(ei)"},
+			"Vorkath", new BoltData().monster(8061).undead, false);
 		assertEquals(6, salve[0]);
 		assertEquals(5, salve[1]);
 	}

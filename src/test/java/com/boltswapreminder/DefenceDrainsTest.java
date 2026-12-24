@@ -99,7 +99,7 @@ public class DefenceDrainsTest
 		assertTrue("the file has its cases", rows >= 62);
 	}
 
-	/** The report of 2026-11-26: a Bandos godsword on Vorkath. Each special attack is taken off what the one before left. */
+	/** A Bandos godsword on Vorkath. Each special attack is taken off what the one before left. */
 	@Test
 	public void vorkathAfterSpecialAttacks()
 	{
