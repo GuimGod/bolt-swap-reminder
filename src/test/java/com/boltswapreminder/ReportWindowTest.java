@@ -140,6 +140,51 @@ public class ReportWindowTest
 		assertEquals(2, asked.size());
 	}
 
+	/** Words added after the click are not in the report that went: they stay in the window, to be sent. */
+	@Test
+	public void whatIsWrittenWhileAReportIsOnItsWayIsNotLost() throws Exception
+	{
+		final List<Callback> asked = new ArrayList<>();
+		OkHttpClient http = new OkHttpClient()
+		{
+			@Override
+			public Call newCall(Request request)
+			{
+				return (Call) Proxy.newProxyInstance(Call.class.getClassLoader(), new Class<?>[]{Call.class}, (p, m, a) ->
+				{
+					if (m.getName().equals("enqueue"))
+					{
+						asked.add((Callback) a[0]);
+					}
+					return null;
+				});
+			}
+		};
+		final JPanel[] window = new JPanel[1];
+		SwingUtilities.invokeAndWait(() -> window[0] = ReportWindow.content("Kraken", "Monster: Kraken (id 494)\n", http, () -> { }));
+		final JButton send = find(window[0], JButton.class, "Send the report");
+		final JTextArea words = find(window[0], JTextArea.class, null);
+		SwingUtilities.invokeAndWait(() ->
+		{
+			words.setText("it is wrong");
+			send.doClick(0);
+			words.append(", and the ring too");
+		});
+		for (int sent = 0; sent < 2; sent++)
+		{
+			asked.get(sent).onResponse(null, new Response.Builder().request(new Request.Builder().url("http://localhost/").build())
+				.protocol(Protocol.HTTP_1_1).code(200).message("OK").body(ResponseBody.create(null, "")).build());
+			SwingUtilities.invokeAndWait(() -> { });
+			assertEquals("the rest has not gone until the second one", sent == 0, send.isEnabled());
+			assertEquals(sent == 0, window[0].getClientProperty("unsent"));
+			if (sent == 0)
+			{
+				SwingUtilities.invokeAndWait(() -> send.doClick(0));
+			}
+		}
+		assertEquals("it is wrong, and the ring too", words.getText());
+	}
+
 	/** A click with the window open brings that one to the front; closed, by its button or its corner, the next click opens another. */
 	@Test
 	public void theWindowIsOnlyOne() throws Exception

@@ -269,6 +269,7 @@ final class ReportWindow
 		final JLabel said = new JLabel(" ");
 		send.addActionListener(e ->
 		{
+			final String told = words.getText();
 			sending[0] = true;
 			light.run();
 			said.setForeground(null);
@@ -276,7 +277,7 @@ final class ReportWindow
 			FormBody form = new FormBody.Builder()
 				.add(FIELD_PLUGIN, PLUGIN)
 				.add(FIELD_MONSTER, monster == null ? "" : monster)
-				.add(FIELD_WORDS, words.getText())
+				.add(FIELD_WORDS, told)
 				.add(FIELD_REPORT, sent.getText())
 				.build();
 			http.newCall(new Request.Builder().url(FORM).post(form).build()).enqueue(new Callback()
@@ -301,9 +302,9 @@ final class ReportWindow
 					said.setText(went ? "Sent. Thank you." : "It did not go. Try again, or use one of the other two.");
 					sending[0] = false;
 					light.run();
-					if (went)
+					if (went && words.getText().equals(told))
 					{
-						// that one is sent: on again when something else is written
+						// that one is sent: on again when something else is written. What was added on its way has not gone yet
 						send.setEnabled(false);
 						all.putClientProperty(UNSENT, false);
 					}
